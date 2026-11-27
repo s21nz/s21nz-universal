@@ -1,0 +1,8 @@
+/* S21NZ Universal — WooCommerce touch-ups. Loaded only on store pages.
+   WooCommerce's own stylesheets remain in charge; these only align spacing. */
+.woocommerce .s21-layout { padding-block: 32px 56px; }
+.woocommerce-products-header__title { margin-bottom: .5em; }
+.woocommerce ul.products li.product .woocommerce-loop-product__title { font-size: 1.05rem; }
+.woocommerce :where(a.button, button.button, input.button, #respond input#submit) { border-radius: 6px; }
+.woocommerce :where(a.button.alt, button.button.alt) { background: var(--s21-primary); }
+.woocommerce-cart .s21-article, .woocommerce-checkout .s21-article, .woocommerce-account .s21-article { max-width: none; }

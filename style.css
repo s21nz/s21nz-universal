@@ -1,0 +1,20 @@
+/*
+Theme Name: S21NZ Universal
+Theme URI: https://arsb.org.bd
+Author: Nazrul Islam (S21NZ), Amateur Radio Society of Bangladesh (ARSB)
+Author URI: https://arsb.org.bd
+Description: Free and open source, made for amateur radio organizations, clubs and HAMs. Lightweight, general-purpose WordPress theme. Works without any page builder, and preserves existing Elementor / Elementor Pro sites (Theme Builder locations, Canvas and Full Width templates, header/footer addons) without touching Elementor data or asset loading. Includes a native drag & drop header/footer builder and an admin-only compatibility checker.
+Version: 1.5.5
+Requires at least: 6.0
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: s21nz-universal
+Tags: one-column, two-columns, left-sidebar, right-sidebar, custom-logo, custom-menu, featured-images, footer-widgets, sticky-post, threaded-comments, translation-ready, wide-blocks, block-styles, accessibility-ready
+
+Free and open source (GPLv2 or later), made for amateur radio organizations, clubs and HAMs. Anyone may use, change and share it under the licence.
+Design by Nazrul Islam (S21NZ), Amateur Radio Society of Bangladesh (ARSB) — arsb.org.bd
+
+All front-end styles live in assets/css/main.css (enqueued by inc/assets.php).
+This file only carries the theme header so WordPress can identify the theme.
+*/

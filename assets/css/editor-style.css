@@ -1,0 +1,9 @@
+/* Block editor: match front-end typography (system fonts, no external requests). */
+body {
+	font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+	font-size: 17px;
+	line-height: 1.65;
+	color: #1f2933;
+}
+h1, h2, h3, h4, h5, h6 { line-height: 1.25; color: #111827; }
+a { color: #0b5cab; }

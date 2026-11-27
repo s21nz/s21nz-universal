@@ -1,0 +1,304 @@
+/**
+ * S21NZ Universal — navigation (vanilla JS, no dependencies, ~2 KB).
+ * Mobile drawer, accessible submenu toggles, sticky shadow, scroll-to-top.
+ * Only touches elements with .s21-* classes; never Elementor markup.
+ */
+( function () {
+	'use strict';
+
+	var doc = document;
+	var root = doc.documentElement;
+
+	/* ---- Submenu toggle buttons (keyboard + touch) ---- */
+	doc.querySelectorAll( '.s21-nav .menu-item-has-children > a' ).forEach( function ( link ) {
+		var li = link.parentNode;
+		var btn = doc.createElement( 'button' );
+		btn.type = 'button';
+		btn.className = 's21-submenu-toggle';
+		btn.setAttribute( 'aria-expanded', 'false' );
+		btn.setAttribute( 'aria-label', ( link.textContent || '' ).trim() + ' submenu' );
+		btn.innerHTML = '<svg class="s21-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+		link.insertAdjacentElement( 'afterend', btn );
+		btn.addEventListener( 'click', function ( e ) {
+			e.preventDefault();
+			var open = li.classList.toggle( 'is-open' );
+			btn.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
+		} );
+	} );
+
+	// Close desktop dropdowns on outside click / Escape.
+	doc.addEventListener( 'click', function ( e ) {
+		doc.querySelectorAll( '.s21-nav--desktop li.is-open, .s21-nav--mobile li.is-open' ).forEach( function ( li ) {
+			if ( ! li.contains( e.target ) ) {
+				li.classList.remove( 'is-open' );
+				var b = li.querySelector( ':scope > .s21-submenu-toggle' );
+				if ( b ) {
+					b.setAttribute( 'aria-expanded', 'false' );
+				}
+			}
+		} );
+	} );
+
+	/* ---- Mobile drawer ---- */
+	var drawer = doc.getElementById( 's21-drawer' );
+	var toggles = doc.querySelectorAll( '.s21-menu-toggle' );
+	var lastFocus = null;
+
+	function setDrawer( open ) {
+		if ( ! drawer ) {
+			return;
+		}
+		drawer.hidden = ! open;
+		root.classList.toggle( 's21-drawer-open', open );
+		toggles.forEach( function ( t ) {
+			t.setAttribute( 'aria-expanded', open ? 'true' : 'false' );
+		} );
+		if ( open ) {
+			lastFocus = doc.activeElement;
+			var first = drawer.querySelector( 'a, button, input' );
+			if ( first ) {
+				first.focus();
+			}
+		} else if ( lastFocus ) {
+			lastFocus.focus();
+		}
+	}
+
+	toggles.forEach( function ( t ) {
+		t.addEventListener( 'click', function () {
+			setDrawer( drawer && drawer.hidden );
+		} );
+	} );
+
+	if ( drawer ) {
+		drawer.addEventListener( 'click', function ( e ) {
+			if ( e.target.closest( '[data-s21-close]' ) ) {
+				setDrawer( false );
+			} else if ( e.target.closest( 'a[href]' ) && ! e.target.closest( '.s21-submenu-toggle' ) ) {
+				// Same-page anchor links: close so the target is visible.
+				setDrawer( false );
+			}
+		} );
+		// Keep Tab focus inside the open drawer.
+		drawer.addEventListener( 'keydown', function ( e ) {
+			if ( 'Tab' !== e.key ) {
+				return;
+			}
+			var items = drawer.querySelectorAll( 'a[href], button, input, select, textarea' );
+			if ( ! items.length ) {
+				return;
+			}
+			var first = items[ 0 ];
+			var last = items[ items.length - 1 ];
+			if ( e.shiftKey && doc.activeElement === first ) {
+				e.preventDefault();
+				last.focus();
+			} else if ( ! e.shiftKey && doc.activeElement === last ) {
+				e.preventDefault();
+				first.focus();
+			}
+		} );
+	}
+
+	doc.addEventListener( 'keydown', function ( e ) {
+		if ( 'Escape' !== e.key ) {
+			return;
+		}
+		if ( drawer && ! drawer.hidden ) {
+			setDrawer( false );
+		}
+		doc.querySelectorAll( '.s21-search-toggle[open]' ).forEach( function ( d ) {
+			d.removeAttribute( 'open' );
+		} );
+	} );
+
+	// Close the drawer if the viewport grows to the desktop header.
+	var desktopHeader = doc.querySelector( '.s21-header-desktop' );
+	window.addEventListener( 'resize', function () {
+		if ( drawer && ! drawer.hidden && desktopHeader && desktopHeader.offsetParent !== null ) {
+			setDrawer( false );
+		}
+	}, { passive: true } );
+
+	/* ---- Sticky shadow + scroll-to-top (one passive, rAF-throttled listener) ---- */
+	var header = doc.querySelector( '.s21-header' );
+	var toTop = doc.querySelector( '.s21-scroll-top' );
+	var body = doc.body;
+	var sticky = /\bs21-sticky-/.test( body.className );
+	var ticking = false;
+
+	// Is the header sticky at the current viewport size?
+	function stickyNow() {
+		if ( body.classList.contains( 's21-sticky-both' ) ) {
+			return true;
+		}
+		var desktopVisible = desktopHeader && desktopHeader.offsetParent !== null;
+		return ( body.classList.contains( 's21-sticky-desktop' ) && desktopVisible ) ||
+			( body.classList.contains( 's21-sticky-mobile' ) && ! desktopVisible );
+	}
+
+	function onScroll() {
+		ticking = false;
+		var y = window.pageYOffset || root.scrollTop;
+		if ( header && sticky ) {
+			var on = stickyNow();
+			header.classList.toggle( 'is-stuck', y > 4 && on );
+			// Shrink with hysteresis so the height change cannot flicker.
+			if ( on && y > 140 ) {
+				header.classList.add( 'is-shrunk' );
+			} else if ( ! on || y < 60 ) {
+				header.classList.remove( 'is-shrunk' );
+			}
+		}
+		if ( toTop ) {
+			toTop.hidden = y < 600;
+		}
+	}
+
+	if ( ( header && sticky ) || toTop ) {
+		window.addEventListener( 'scroll', function () {
+			if ( ! ticking ) {
+				ticking = true;
+				window.requestAnimationFrame( onScroll );
+			}
+		}, { passive: true } );
+		onScroll();
+	}
+
+	/* ---- Share: copy link ---- */
+	doc.addEventListener( 'click', function ( e ) {
+		var btn = e.target.closest && e.target.closest( '[data-s21-copy]' );
+		if ( ! btn ) {
+			return;
+		}
+		var url = btn.getAttribute( 'data-s21-copy' );
+		var done = function () {
+			btn.classList.add( 'is-copied' );
+			btn.setAttribute( 'aria-label', btn.getAttribute( 'data-s21-copied' ) || 'Copied' );
+			setTimeout( function () {
+				btn.classList.remove( 'is-copied' );
+			}, 2000 );
+		};
+		if ( navigator.clipboard && window.isSecureContext ) {
+			navigator.clipboard.writeText( url ).then( done );
+		} else {
+			window.prompt( 'Copy link:', url );
+		}
+	} );
+
+	/* ---- Desktop dropdown placement ----
+	 * Measured each time a dropdown opens, so it works for any menu, at any
+	 * screen size: a long top-level dropdown that would run below the screen
+	 * splits into two columns; any dropdown that would run off the right (or
+	 * left) edge opens the other way; a side flyout that would run below the
+	 * screen moves up. */
+	function placeSub( li ) {
+		var sub = li.querySelector( ':scope > .sub-menu' );
+		if ( ! sub || li.closest( '.s21-mega' ) ) {
+			return;
+		}
+		var vw = root.clientWidth;
+		var vh = window.innerHeight;
+		var nested = !! li.parentNode.closest( '.sub-menu' );
+		sub.classList.remove( 's21-open-left', 's21-open-right' );
+		sub.style.top = '';
+
+		if ( ! nested ) {
+			sub.classList.remove( 's21-sub-cols' );
+			if ( sub.getBoundingClientRect().bottom > vh - 12 && sub.children.length >= 8 ) {
+				sub.classList.add( 's21-sub-cols' );
+			}
+		}
+
+		var r = sub.getBoundingClientRect();
+		if ( r.right > vw - 8 ) {
+			sub.classList.add( 's21-open-left' );
+			if ( sub.getBoundingClientRect().left < 8 ) {
+				sub.classList.remove( 's21-open-left' );
+			}
+		} else if ( r.left < 8 ) {
+			sub.classList.add( 's21-open-right' );
+		}
+
+		if ( nested ) {
+			r = sub.getBoundingClientRect();
+			if ( r.bottom > vh - 8 ) {
+				var shift = Math.min( r.bottom - ( vh - 8 ), r.top - 8 );
+				if ( shift > 0 ) {
+					sub.style.top = ( parseFloat( getComputedStyle( sub ).top ) - shift ) + 'px';
+				}
+			}
+		}
+	}
+
+	doc.querySelectorAll( '.s21-nav--desktop .menu-item-has-children' ).forEach( function ( li ) {
+		var run = function () {
+			placeSub( li );
+		};
+		li.addEventListener( 'mouseenter', run );
+		li.addEventListener( 'focusin', run );
+		var t = li.querySelector( ':scope > .s21-submenu-toggle' );
+		if ( t ) {
+			t.addEventListener( 'click', run );
+		}
+	} );
+
+	/* ---- Desktop menu fit ----
+	 * If a desktop header row is too narrow for its content, step through
+	 * tighter levels: 1 = less padding / 14px, 2 = hide menu icons,
+	 * 3 = use the mobile header at this width. Re-checked on resize. */
+	var rows = doc.querySelectorAll( '.s21-header-desktop .s21-row__inner' );
+	var levels = [ 's21-fit-1', 's21-fit-2', 's21-fit-3' ];
+
+	// Measures visible items only: hidden dropdown panels are positioned
+	// absolutely and would otherwise inflate scrollWidth.
+	function overflowing() {
+		for ( var i = 0; i < rows.length; i++ ) {
+			var row = rows[ i ];
+			if ( row.offsetParent === null ) {
+				continue;
+			}
+			var box = row.getBoundingClientRect();
+			var menus = row.querySelectorAll( '.s21-menu' );
+			for ( var j = 0; j < menus.length; j++ ) {
+				var items = menus[ j ].children;
+				if ( ! items.length ) {
+					continue;
+				}
+				var first = items[ 0 ].getBoundingClientRect();
+				var last = items[ items.length - 1 ].getBoundingClientRect();
+				// The menu's element box shrinks to the space it is given.
+				var room = menus[ j ].closest( '.s21-el' ) || row;
+				var roomBox = room.getBoundingClientRect();
+				var prev = menus[ j ].closest( '.s21-zone' ).previousElementSibling;
+				var prevRight = prev ? prev.getBoundingClientRect().right : box.left;
+				if ( last.right > Math.min( box.right, roomBox.right ) + 1 || first.left < prevRight - 1 || last.top > first.top + 4 ) {
+					return true;
+				}
+			}
+		}
+		return false;
+	}
+
+	function fitMenu() {
+		levels.forEach( function ( c ) {
+			root.classList.remove( c );
+		} );
+		for ( var l = 0; l < levels.length && overflowing(); l++ ) {
+			root.classList.add( levels[ l ] );
+		}
+	}
+
+	if ( rows.length ) {
+		var fitTimer;
+		fitMenu();
+		window.addEventListener( 'load', fitMenu );
+		window.addEventListener( 'resize', function () {
+			clearTimeout( fitTimer );
+			fitTimer = setTimeout( fitMenu, 150 );
+		}, { passive: true } );
+		if ( doc.fonts && doc.fonts.ready ) {
+			doc.fonts.ready.then( fitMenu );
+		}
+	}
+}() );
