@@ -200,13 +200,26 @@
 		var vw = root.clientWidth;
 		var vh = window.innerHeight;
 		var nested = !! li.parentNode.closest( '.sub-menu' );
-		sub.classList.remove( 's21-open-left', 's21-open-right' );
+		sub.classList.remove( 's21-open-left', 's21-open-right', 's21-sub-scroll' );
 		sub.style.top = '';
+		sub.style.maxHeight = '';
 
 		if ( ! nested ) {
-			sub.classList.remove( 's21-sub-cols' );
+			sub.classList.remove( 's21-sub-cols', 's21-sub-cols-3' );
 			if ( sub.getBoundingClientRect().bottom > vh - 12 && sub.children.length >= 8 ) {
 				sub.classList.add( 's21-sub-cols' );
+				// Very long lists (20+ items) on short screens: three columns.
+				if ( sub.getBoundingClientRect().bottom > vh - 12 && sub.children.length >= 15 && vw >= 980 ) {
+					sub.classList.add( 's21-sub-cols-3' );
+				}
+			}
+			// Still below the screen: scroll inside the dropdown, so the last items can be reached
+			// (the page can't scroll them into view while the header is sticky). Skipped when the
+			// dropdown has its own flyouts, because a scrolling box would clip them.
+			var box = sub.getBoundingClientRect();
+			if ( box.bottom > vh - 12 && ! sub.querySelector( '.sub-menu' ) ) {
+				sub.style.maxHeight = Math.max( 200, vh - box.top - 12 ) + 'px';
+				sub.classList.add( 's21-sub-scroll' );
 			}
 		}
 

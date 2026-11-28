@@ -3,7 +3,7 @@ Contributors: s21nz
 Author: Nazrul Islam (S21NZ), Amateur Radio Society of Bangladesh (ARSB)
 Requires at least: 6.0
 Requires PHP: 7.4
-Stable tag: 1.5.5
+Stable tag: 1.5.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,6 +32,10 @@ Actions: s21nz_before_header, s21nz_after_header, s21nz_before_footer, s21nz_aft
 After editing assets/css/main.css run `node tools/minify-css.js` (or define SCRIPT_DEBUG to load the unminified file).
 
 == Changelog ==
+
+= 1.5.6 =
+* Safari: long dropdown menus (e.g. Resources) were cut off after the first row. The header no longer uses overflow-x: clip, which WebKit also applies vertically; the page itself now prevents side-scrolling (body overflow-x: hidden, as Astra did).
+* Very long dropdowns on short screens: three columns when two are not enough, and scrolling inside the dropdown as a last resort, so every item can be reached.
 
 = 1.5.5 =
 * Credit text: no contact email; licence wording made accurate (free and open source, GPLv2 or later).

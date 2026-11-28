@@ -90,7 +90,10 @@
 .wp-caption-text, figcaption { font-size: .875em; color: #6b7280; }
 
 /* ---------- Header ---------- */
-.s21-header { background: var(--s21-header-bg); color: var(--s21-header-text); position: relative; z-index: 50; border-bottom: 1px solid var(--s21-border); overflow-x: clip; }
+.s21-header { background: var(--s21-header-bg); color: var(--s21-header-text); position: relative; z-index: 50; border-bottom: 1px solid var(--s21-border); }
+/* Safari (WebKit) also clips vertically when an ancestor of a dropdown uses overflow-x: clip,
+   which cut long dropdowns off below the first row. Stop side-scrolling at page level instead. */
+body { overflow-x: hidden; }
 .s21-header a { color: inherit; text-decoration: none; }
 .s21-header-mobile { display: none; }
 .s21-row__inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 48px; }
@@ -171,6 +174,9 @@ html.s21-fit-3 .s21-header-mobile { display: block; }
 .s21-nav--desktop .s21-menu .sub-menu li > .sub-menu.s21-open-right { left: 100%; right: auto; }
 /* Long dropdown that would run below the screen: two columns. */
 .s21-nav--desktop .s21-menu > li > .sub-menu.s21-sub-cols { display: grid; grid-template-columns: repeat(2, minmax(240px, 1fr)); column-gap: 6px; width: max-content; max-width: min(620px, 96vw); }
+.s21-nav--desktop .s21-menu > li > .sub-menu.s21-sub-cols.s21-sub-cols-3 { grid-template-columns: repeat(3, minmax(220px, 1fr)); max-width: min(920px, 96vw); }
+/* Still taller than the screen: scroll inside the dropdown so every item can be reached. */
+.s21-nav--desktop .sub-menu.s21-sub-scroll { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 
 /* Optional mega menu: add CSS class "s21-mega" to a top-level menu item. */
 .s21-nav--desktop .s21-menu > li.s21-mega { position: static; }
