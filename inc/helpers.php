@@ -129,6 +129,7 @@ function s21nz_defaults() {
 		'social'              => array_fill_keys( array_keys( s21nz_social_networks() ), '' ),
 		'social_new_tab'      => 1,
 		'social_labels'       => 0,         // Show network name next to icon.
+		'social_style'        => 'outline', // outline | brand (solid brand-coloured icons).
 		'topbar'              => 0,         // Thin bar above the header: text + social icons.
 		'topbar_text'         => '',
 		'header_layout'       => array(
@@ -260,7 +261,7 @@ function s21nz_tab_fields() {
 			'checkboxes' => array( 'scroll_top', 'narrow_content' ),
 		),
 		'header'       => array(
-			'fields'     => array( 'header_bg', 'header_text', 'logo_width', 'logo_width_mobile', 'sticky', 'transparent', 'tablet_layout', 'button1_text', 'button1_url', 'button1_style', 'button2_text', 'button2_url', 'button2_style', 'header_html', 'social', 'header_layout', 'topbar_text' ),
+			'fields'     => array( 'header_bg', 'header_text', 'logo_width', 'logo_width_mobile', 'sticky', 'transparent', 'tablet_layout', 'button1_text', 'button1_url', 'button1_style', 'button2_text', 'button2_url', 'button2_style', 'header_html', 'social', 'header_layout', 'topbar_text', 'social_style' ),
 			'checkboxes' => array( 'button1_new_tab', 'button2_new_tab', 'social_new_tab', 'logo_title', 'header_full_width', 'social_labels', 'topbar' ),
 		),
 		'footer'       => array(
@@ -351,6 +352,7 @@ function s21nz_sanitize_options( $input ) {
 	}
 	$o['header_html'] = wp_kses_post( $raw['header_html'] );
 	$o['topbar']      = empty( $raw['topbar'] ) ? 0 : 1;
+	$o['social_style'] = s21nz_sanitize_choice( isset( $raw['social_style'] ) ? $raw['social_style'] : 'outline', array( 'outline', 'brand' ), 'outline' );
 	$o['topbar_text'] = sanitize_text_field( isset( $raw['topbar_text'] ) ? $raw['topbar_text'] : '' );
 	$o['footer_html'] = wp_kses_post( $raw['footer_html'] );
 	$o['copyright']   = wp_kses_post( $raw['copyright'] );

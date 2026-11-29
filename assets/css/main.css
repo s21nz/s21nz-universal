@@ -223,6 +223,17 @@ html.s21-fit-3 .s21-header-mobile { display: block; }
 .s21-topbar .s21-icon { width: 15px; height: 15px; }
 .s21-topbar .s21-social__label { display: none; }
 @media (max-width: 600px) { .s21-topbar__text { display: none; } .s21-topbar__inner { justify-content: center; } }
+/* Brand icon style: the coloured badge is the icon; no extra background. */
+.s21-social--brand { gap: 8px; }
+.s21-social--brand a, .s21-footer .s21-social--brand a { padding: 0; background: none; transition: transform .15s ease; }
+.s21-social--brand a:hover, .s21-footer .s21-social--brand a:hover { background: none; transform: translateY(-2px); }
+.s21-social--brand .s21-icon--brand { width: 26px; height: 26px; }
+.s21-topbar .s21-social--brand { gap: 6px; }
+.s21-topbar .s21-social--brand a { width: auto; height: auto; }
+.s21-topbar .s21-social--brand a:hover { background: none; }
+.s21-topbar .s21-social--brand .s21-icon--brand { width: 20px; height: 20px; }
+/* Black badges (X, TikTok) get a thin light ring on dark bars. */
+.s21-topbar .s21-social--brand a:is([aria-label^="X"], [aria-label="TikTok"]) .s21-icon--brand, .s21-footer .s21-social--brand a:is([aria-label^="X"], [aria-label="TikTok"]) .s21-icon--brand { border-radius: 50%; box-shadow: 0 0 0 1px rgba(255, 255, 255, .45); }
 .s21-header-widgets { display: flex; align-items: center; gap: 12px; }
 .s21-header-widgets .widget { margin: 0; }
 .s21-header-widgets .widget-title { display: none; }

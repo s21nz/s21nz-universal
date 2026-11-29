@@ -73,6 +73,37 @@ function s21nz_post_thumbnail() {
  * @param string $name Icon name.
  * @return string SVG markup.
  */
+/**
+ * Social icon in the chosen style (Header → Social icon style):
+ * "outline" = the theme's line icons in the current text colour,
+ * "brand"   = solid brand-coloured badges (Facebook blue, YouTube red, ...).
+ */
+function s21nz_social_icon( $net ) {
+	return 'brand' === s21nz_opt( 'social_style' ) ? s21nz_brand_icon( $net ) : s21nz_icon( $net );
+}
+
+/** Solid brand badge: coloured shape with a white glyph (24x24 viewBox). */
+function s21nz_brand_icon( $net ) {
+	$circle = '<circle cx="12" cy="12" r="12" fill="%s"/>';
+	$square = '<rect width="24" height="24" rx="6" fill="%s"/>';
+	$w      = 'fill="#fff"';
+	$icons  = array(
+		'facebook'  => sprintf( $circle, '#1877F2' ) . '<path ' . $w . ' d="M13.4 24v-8.6h2.9l.45-3.4H13.4V9.9c0-1 .3-1.6 1.7-1.6h1.8V5.3c-.3 0-1.4-.13-2.6-.13-2.6 0-4.4 1.6-4.4 4.5V12H7v3.4h2.9V24z"/>',
+		'x'         => sprintf( $circle, '#000000' ) . '<path ' . $w . ' d="M6.2 6h3.6l2.7 3.8L15.7 6h1.8l-4.2 4.9L18 18h-3.6l-2.9-4.1L8 18H6.2l4.5-5.2z"/>',
+		'instagram' => '<defs><linearGradient id="s21-ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset=".85" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><rect width="24" height="24" rx="6" fill="url(#s21-ig)"/><rect x="5.5" y="5.5" width="13" height="13" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.1" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.1" cy="7.9" r="1" ' . $w . '/>',
+		'youtube'   => sprintf( $square, '#FF0000' ) . '<path ' . $w . ' d="M10 8.3v7.4l6-3.7z"/>',
+		'linkedin'  => sprintf( $square, '#0A66C2' ) . '<path ' . $w . ' d="M6.3 9.5h2.6V18H6.3zM7.6 5.6a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM10.6 9.5h2.5v1.2c.4-.7 1.3-1.4 2.6-1.4 2.7 0 3.2 1.8 3.2 4.1V18h-2.6v-4.1c0-1 0-2.2-1.4-2.2s-1.6 1.1-1.6 2.2V18h-2.7z"/>',
+		'whatsapp'  => sprintf( $circle, '#25D366' ) . '<path ' . $w . ' d="M12 4.8a7.2 7.2 0 0 0-6.2 10.9L4.8 19.2l3.6-1a7.2 7.2 0 1 0 3.6-13.4zm0 1.5a5.7 5.7 0 1 1-2.9 10.6l-.2-.1-2 .5.6-2-.2-.2A5.7 5.7 0 0 1 12 6.3zm-2.4 3c-.2 0-.4 0-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.3c.1.2 1.6 2.5 3.9 3.4 1.9.8 2.3.6 2.7.6.4 0 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.4-.3-1.4-.7c-.2-.1-.3-.1-.5.1l-.6.8c-.1.1-.2.2-.5.1-.2-.1-1-.4-1.8-1.1-.7-.6-1.1-1.3-1.3-1.5-.1-.2 0-.3.1-.4l.3-.4.2-.4v-.4l-.6-1.5c-.2-.4-.3-.4-.5-.4z"/>',
+		'telegram'  => sprintf( $circle, '#26A5E4' ) . '<path ' . $w . ' d="M5.3 11.7l11.9-4.6c.6-.2 1 .1.8 1l-2 9.5c-.1.7-.6.8-1.1.5l-3-2.2-1.5 1.4c-.2.2-.3.3-.6.3l.2-3.1 5.6-5.1c.2-.2 0-.3-.4-.1l-6.9 4.3-3-.9c-.6-.2-.6-.6.1-.9z"/>',
+		'tiktok'    => sprintf( $circle, '#000000' ) . '<path fill="#25F4EE" d="M10.3 10.6v.8a3.3 3.3 0 1 0 2.9 3.3V6.2h1.6a3.6 3.6 0 0 0 2.6 2.6v1.6a5 5 0 0 1-2.6-.8v5.1a4.6 4.6 0 1 1-4.5-4.6z" transform="translate(-.5 -.4)"/><path ' . $w . ' d="M10.3 10.6v.8a3.3 3.3 0 1 0 2.9 3.3V6.2h1.6a3.6 3.6 0 0 0 2.6 2.6v1.6a5 5 0 0 1-2.6-.8v5.1a4.6 4.6 0 1 1-4.5-4.6z"/>',
+		'email'     => sprintf( $circle, '#475569' ) . '<path ' . $w . ' d="M6 8h12a1 1 0 0 1 1 1v.3l-7 4.4-7-4.4V9a1 1 0 0 1 1-1zm-1 3.1 7 4.3 7-4.3V16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/>',
+	);
+	if ( ! isset( $icons[ $net ] ) ) {
+		return s21nz_icon( $net );
+	}
+	return '<svg class="s21-icon s21-icon--brand" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' . $icons[ $net ] . '</svg>';
+}
+
 function s21nz_icon( $name ) {
 	$paths = array(
 		'search'    => '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',

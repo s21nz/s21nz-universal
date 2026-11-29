@@ -161,10 +161,10 @@ function s21nz_el_social( $ctx ) {
 		$href   = 'email' === $net ? 'mailto:' . antispambot( $val ) : $val;
 		$target = ( 'email' !== $net && $o['social_new_tab'] ) ? ' target="_blank" rel="noopener me"' : '';
 		$text   = $o['social_labels'] ? '<span class="s21-social__label">' . esc_html( $label ) . '</span>' : '';
-		$items .= '<li><a href="' . esc_url( $href, array( 'http', 'https', 'mailto' ) ) . '"' . $target . ' aria-label="' . esc_attr( $label ) . '">' . s21nz_icon( $net ) . $text . '</a></li>';
+		$items .= '<li><a href="' . esc_url( $href, array( 'http', 'https', 'mailto' ) ) . '"' . $target . ' aria-label="' . esc_attr( $label ) . '">' . s21nz_social_icon( $net ) . $text . '</a></li>';
 	}
 	if ( $items ) {
-		echo '<ul class="s21-social">' . $items . '</ul>'; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above.
+		echo '<ul class="s21-social' . ( 'brand' === s21nz_opt( 'social_style' ) ? ' s21-social--brand' : '' ) . '">' . $items . '</ul>'; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above.
 	}
 }
 
