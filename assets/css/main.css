@@ -212,6 +212,17 @@ html.s21-fit-3 .s21-header-mobile { display: block; }
 .s21-social a { display: inline-flex; padding: 6px; border-radius: 50%; line-height: 0; }
 .s21-social a:hover { color: var(--s21-primary); }
 .s21-social__label { margin-left: 6px; font-size: .9rem; line-height: 20px; }
+/* Top bar (above the header): text left, social icons right. */
+.s21-topbar { background: var(--s21-topbar-bg, #0b2540); color: #cfe0ee; font-size: 12.5px; }
+.s21-topbar__inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px; padding-block: 2px; }
+.s21-topbar__social { display: flex; align-items: center; gap: 8px; }
+.s21-topbar__label { opacity: .75; }
+.s21-topbar .s21-social { gap: 2px; flex-wrap: nowrap; }
+.s21-topbar .s21-social a { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; color: #fff; }
+.s21-topbar .s21-social a:hover { background: rgba(255, 255, 255, .12); color: #fff; }
+.s21-topbar .s21-icon { width: 15px; height: 15px; }
+.s21-topbar .s21-social__label { display: none; }
+@media (max-width: 600px) { .s21-topbar__text { display: none; } .s21-topbar__inner { justify-content: center; } }
 .s21-header-widgets { display: flex; align-items: center; gap: 12px; }
 .s21-header-widgets .widget { margin: 0; }
 .s21-header-widgets .widget-title { display: none; }

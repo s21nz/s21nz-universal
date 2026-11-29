@@ -129,6 +129,8 @@ function s21nz_defaults() {
 		'social'              => array_fill_keys( array_keys( s21nz_social_networks() ), '' ),
 		'social_new_tab'      => 1,
 		'social_labels'       => 0,         // Show network name next to icon.
+		'topbar'              => 0,         // Thin bar above the header: text + social icons.
+		'topbar_text'         => '',
 		'header_layout'       => array(
 			'desktop' => $desktop,
 			'mobile'  => $mobile,
@@ -258,8 +260,8 @@ function s21nz_tab_fields() {
 			'checkboxes' => array( 'scroll_top', 'narrow_content' ),
 		),
 		'header'       => array(
-			'fields'     => array( 'header_bg', 'header_text', 'logo_width', 'logo_width_mobile', 'sticky', 'transparent', 'tablet_layout', 'button1_text', 'button1_url', 'button1_style', 'button2_text', 'button2_url', 'button2_style', 'header_html', 'social', 'header_layout' ),
-			'checkboxes' => array( 'button1_new_tab', 'button2_new_tab', 'social_new_tab', 'logo_title', 'header_full_width', 'social_labels' ),
+			'fields'     => array( 'header_bg', 'header_text', 'logo_width', 'logo_width_mobile', 'sticky', 'transparent', 'tablet_layout', 'button1_text', 'button1_url', 'button1_style', 'button2_text', 'button2_url', 'button2_style', 'header_html', 'social', 'header_layout', 'topbar_text' ),
+			'checkboxes' => array( 'button1_new_tab', 'button2_new_tab', 'social_new_tab', 'logo_title', 'header_full_width', 'social_labels', 'topbar' ),
 		),
 		'footer'       => array(
 			'fields'     => array( 'footer_bg', 'footer_text', 'footer_widget_cols', 'footer_layout', 'copyright', 'footer_html' ),
@@ -348,6 +350,8 @@ function s21nz_sanitize_options( $input ) {
 		$o[ $b . '_new_tab' ] = empty( $raw[ $b . '_new_tab' ] ) ? 0 : 1;
 	}
 	$o['header_html'] = wp_kses_post( $raw['header_html'] );
+	$o['topbar']      = empty( $raw['topbar'] ) ? 0 : 1;
+	$o['topbar_text'] = sanitize_text_field( isset( $raw['topbar_text'] ) ? $raw['topbar_text'] : '' );
 	$o['footer_html'] = wp_kses_post( $raw['footer_html'] );
 	$o['copyright']   = wp_kses_post( $raw['copyright'] );
 

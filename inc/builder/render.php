@@ -78,6 +78,30 @@ function s21nz_render_row( $layout, $row, $ctx ) {
 	echo '</div></div>';
 }
 
+/**
+ * Top bar above the header (outside the sticky header, so it scrolls away).
+ * Shows the "Top bar text" on the left and the social icons on the right.
+ */
+function s21nz_render_topbar() {
+	if ( ! s21nz_opt( 'topbar' ) ) {
+		return;
+	}
+	$text = (string) s21nz_opt( 'topbar_text' );
+	ob_start();
+	s21nz_el_social( 'topbar' );
+	$social = ob_get_clean();
+	if ( '' === $text && '' === $social ) {
+		return;
+	}
+	echo '<div class="s21-topbar"><div class="s21-container s21-topbar__inner">';
+	echo '' !== $text ? '<span class="s21-topbar__text">' . esc_html( $text ) . '</span>' : '<span></span>';
+	if ( '' !== $social ) {
+		echo '<div class="s21-topbar__social"><span class="s21-topbar__label">' . esc_html__( 'Follow us', 's21nz-universal' ) . '</span>' . $social . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in s21nz_el_social().
+	}
+	echo '</div></div>';
+}
+add_action( 's21nz_before_header', 's21nz_render_topbar' );
+
 function s21nz_render_native_header() {
 	$layout  = s21nz_opt( 'header_layout' );
 	$desktop = isset( $layout['desktop'] ) ? $layout['desktop'] : array();

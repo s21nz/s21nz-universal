@@ -407,6 +407,8 @@ function s21nz_admin_tab_header() {
 	}
 	s21nz_f_check( 'social_labels', __( 'Social labels', 's21nz-universal' ), __( 'Show the network name next to each icon (e.g. Facebook)', 's21nz-universal' ) );
 	s21nz_f_check( 'social_new_tab', __( 'Social links', 's21nz-universal' ), __( 'Open in new tab', 's21nz-universal' ) );
+	s21nz_f_check( 'topbar', __( 'Top bar', 's21nz-universal' ), __( 'Show a thin bar above the header with the text below and the social icons (only the links filled in above). It scrolls away with the page.', 's21nz-universal' ) );
+	s21nz_f_text( 'topbar_text', __( 'Top bar text', 's21nz-universal' ), 'text', __( 'Left side of the top bar, e.g. club call sign and city. Hidden on phones.', 's21nz-universal' ) );
 	s21nz_f_textarea( 'header_html', __( 'Header HTML / Text', 's21nz-universal' ), __( 'Basic HTML and shortcodes allowed (e.g. a phone number or notice).', 's21nz-universal' ) );
 	echo '</table>';
 	echo '<p class="description">' . esc_html__( 'Mega menu: in Appearance → Menus, open "Screen Options", enable "CSS Classes", and add the class s21-mega to a top-level item. Its sub-items are shown as columns.', 's21nz-universal' ) . '</p>';
