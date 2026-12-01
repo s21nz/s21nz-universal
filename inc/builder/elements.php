@@ -53,6 +53,17 @@ function s21nz_el_logo( $ctx ) {
 		}
 	}
 	$name  = get_bloginfo( 'name' );
+	if ( 'stack' === s21nz_opt( 'brand_style' ) ) {
+		// Two lines: short name large, full name small below (since 1.5.9).
+		$short = trim( (string) s21nz_opt( 'brand_short' ) );
+		if ( '' === $short ) {
+			$short = s21nz_short_site_name( $name );
+		}
+		if ( '' !== $short && $short !== $name ) {
+			echo '<p class="site-title s21-title--stack"><a href="' . esc_url( home_url( '/' ) ) . '" rel="home"><span class="s21-brand-short">' . esc_html( $short ) . '</span><span class="s21-brand-full">' . esc_html( $name ) . '</span></a></p>';
+			return;
+		}
+	}
 	$short = 'mobile' === $ctx ? s21nz_short_site_name( $name ) : '';
 	if ( '' !== $short ) {
 		// Phones show the short name (e.g. "ARSB"); the full name stays for screen readers and wider screens.
@@ -100,6 +111,12 @@ function s21nz_menu( $location, $ctx, $label, $depth = 0 ) {
 function s21nz_el_menu_primary( $ctx ) {
 	$location = ( 'drawer' === $ctx && has_nav_menu( 'mobile' ) ) ? 'mobile' : 'primary';
 	s21nz_menu( $location, $ctx, __( 'Primary', 's21nz-universal' ) );
+	// Compact menu style: a "Menu" button on desktop opens the same drawer as on phones.
+	if ( 'desktop' === $ctx && 'compact' === s21nz_opt( 'menu_layout' ) ) {
+		echo '<button type="button" class="s21-menu-toggle s21-menu-toggle--desktop" aria-controls="s21-drawer" aria-expanded="false">'
+			. s21nz_icon( 'menu' ) // phpcs:ignore WordPress.Security.EscapeOutput
+			. '<span>' . esc_html__( 'Menu', 's21nz-universal' ) . '</span></button>';
+	}
 }
 
 function s21nz_el_menu_secondary( $ctx ) {

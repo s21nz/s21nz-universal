@@ -8,6 +8,80 @@
 
 	var doc = document;
 	var root = doc.documentElement;
+	var compact = doc.body.classList.contains( 's21-ml-compact' );
+
+	/* ---- Mega menu (since 1.5.9) ----
+	 * Top-level items with the class s21-mega show their sub-items in columns.
+	 * A sub-item with the class s21-mega-heading starts a new column (its text
+	 * becomes the column heading); without headings the items are split into
+	 * up to three even columns. A sub-item with the class s21-mega-feature
+	 * becomes a highlighted card on the right. Desktop only; the phone menu
+	 * keeps the normal list. Without JavaScript the CSS grid fallback is used. */
+	doc.querySelectorAll( '.s21-nav--desktop .s21-menu > li.s21-mega > .sub-menu' ).forEach( function ( panel ) {
+		var items = Array.prototype.slice.call( panel.children );
+		var feature = items.filter( function ( li ) { return li.classList.contains( 's21-mega-feature' ); } );
+		var rest = items.filter( function ( li ) { return ! li.classList.contains( 's21-mega-feature' ); } );
+		var isHead = function ( li ) { return li.classList.contains( 's21-mega-heading' ); };
+		var cols = [];
+		var cur = null;
+		if ( rest.some( isHead ) ) {
+			rest.forEach( function ( li ) {
+				if ( isHead( li ) || ! cur ) {
+					cur = { head: isHead( li ) ? li : null, items: [] };
+					cols.push( cur );
+				}
+				if ( ! isHead( li ) ) {
+					cur.items.push( li );
+				}
+			} );
+		} else {
+			var n = Math.min( 3, Math.max( 1, Math.ceil( rest.length / 4 ) ) );
+			var per = Math.ceil( rest.length / n );
+			for ( var c = 0; c < n; c++ ) {
+				cols.push( { head: null, items: rest.slice( c * per, ( c + 1 ) * per ) } );
+			}
+		}
+		cols.forEach( function ( col ) {
+			var li = doc.createElement( 'li' );
+			li.className = 's21-mega-col';
+			if ( col.head ) {
+				var a = col.head.querySelector( ':scope > a' );
+				var href = a ? a.getAttribute( 'href' ) : '';
+				var h = doc.createElement( href && '#' !== href ? 'a' : 'span' );
+				h.className = 's21-mega-h';
+				h.textContent = a ? a.textContent.trim() : '';
+				if ( 'A' === h.tagName ) {
+					h.href = href;
+				}
+				li.appendChild( h );
+				col.head.parentNode.removeChild( col.head );
+			}
+			var ul = doc.createElement( 'ul' );
+			ul.className = 's21-mega-list';
+			col.items.forEach( function ( item ) {
+				ul.appendChild( item );
+			} );
+			li.appendChild( ul );
+			panel.appendChild( li );
+		} );
+		feature.forEach( function ( li ) {
+			panel.appendChild( li );
+		} );
+		panel.style.setProperty( '--s21-mega-cols', cols.length );
+		panel.classList.add( 's21-mega-built' );
+		if ( feature.length ) {
+			panel.classList.add( 's21-mega-has-feature' );
+		}
+	} );
+
+	// Compact menu style: the desktop "Menu" button uses the drawer, which lives in the
+	// (hidden) mobile header, so move it to <body> where it can show at any width.
+	if ( compact ) {
+		var d = doc.getElementById( 's21-drawer' );
+		if ( d && d.parentNode !== doc.body ) {
+			doc.body.appendChild( d );
+		}
+	}
 
 	/* ---- Submenu toggle buttons (keyboard + touch) ---- */
 	doc.querySelectorAll( '.s21-nav .menu-item-has-children > a' ).forEach( function ( link ) {
@@ -115,7 +189,7 @@
 	// Close the drawer if the viewport grows to the desktop header.
 	var desktopHeader = doc.querySelector( '.s21-header-desktop' );
 	window.addEventListener( 'resize', function () {
-		if ( drawer && ! drawer.hidden && desktopHeader && desktopHeader.offsetParent !== null ) {
+		if ( ! compact && drawer && ! drawer.hidden && desktopHeader && desktopHeader.offsetParent !== null ) {
 			setDrawer( false );
 		}
 	}, { passive: true } );
@@ -274,7 +348,10 @@
 			var box = row.getBoundingClientRect();
 			var menus = row.querySelectorAll( '.s21-menu' );
 			for ( var j = 0; j < menus.length; j++ ) {
-				var items = menus[ j ].children;
+				// Visible items only (Compact style hides most top-level items).
+				var items = Array.prototype.filter.call( menus[ j ].children, function ( li ) {
+					return li.getClientRects().length > 0;
+				} );
 				if ( ! items.length ) {
 					continue;
 				}
@@ -284,7 +361,9 @@
 				var room = menus[ j ].closest( '.s21-el' ) || row;
 				var roomBox = room.getBoundingClientRect();
 				var prev = menus[ j ].closest( '.s21-zone' ).previousElementSibling;
-				var prevRight = prev ? prev.getBoundingClientRect().right : box.left;
+				var prevBox = prev ? prev.getBoundingClientRect() : null;
+				// Menu on its own line below the logo (Two rows / Centered styles): nothing to collide with.
+				var prevRight = prevBox && prevBox.bottom > first.top + 2 ? prevBox.right : box.left;
 				if ( last.right > Math.min( box.right, roomBox.right ) + 1 || first.left < prevRight - 1 || last.top > first.top + 4 ) {
 					return true;
 				}

@@ -32,13 +32,13 @@ function s21nz_arsb_pm_css() {
 		// Top-level links.
 		. $d . ' .s21-menu>li{padding-inline:0}'
 		. $d . ' .s21-submenu-toggle{margin-left:-10px;padding:4px 2px}'
-		. $d . ' .s21-menu>li>a{display:inline-flex;align-items:center;position:relative;min-height:48px;padding:0 12px;border-radius:8px;color:var(--s21-menu-text);font-family:var(--arsb-pm-font);font-size:var(--s21-menu-size);font-weight:var(--arsb-pm-font-weight);letter-spacing:var(--arsb-pm-letter-spacing);white-space:nowrap}'
+		. $d . ' .s21-menu>li>a{display:inline-flex;align-items:center;position:relative;min-height:48px;padding:0 12px;border-radius:8px;color:var(--s21-menu-text);font-family:var(--s21-menu-font,var(--arsb-pm-font));font-size:var(--s21-menu-size);font-weight:var(--arsb-pm-font-weight);letter-spacing:var(--arsb-pm-letter-spacing);white-space:nowrap}'
 		// CTA item.
 		. $p . ' .s21-nav .arsb-menu-cta>a{background:var(--arsb-pm-accent);color:var(--arsb-pm-cta-text);border-radius:var(--arsb-pm-button-radius);padding:0 20px;min-height:44px}'
 		. $p . ' .s21-nav .arsb-menu-cta>a:hover{filter:brightness(.9);color:var(--arsb-pm-cta-text)}'
 		// Dropdowns.
 		. $d . ' .sub-menu{min-width:280px;padding:10px;border:1px solid rgba(13,76,45,.1);border-radius:13px;background:var(--arsb-pm-dropdown);box-shadow:0 18px 45px rgba(15,48,31,.14)}'
-		. $d . ' .sub-menu a{display:flex;align-items:center;padding:9px 14px;border-radius:8px;color:var(--s21-menu-text);font-family:var(--arsb-pm-font);font-size:var(--arsb-pm-dropdown-font-size);font-weight:var(--arsb-pm-font-weight);line-height:1.35;border-bottom:1px solid color-mix(in srgb,var(--arsb-pm-accent) 9%,transparent)}'
+		. $d . ' .sub-menu a{display:flex;align-items:center;padding:9px 14px;border-radius:8px;color:var(--s21-menu-text);font-family:var(--s21-menu-font,var(--arsb-pm-font));font-size:var(--arsb-pm-dropdown-font-size);font-weight:var(--arsb-pm-font-weight);line-height:1.35;border-bottom:1px solid color-mix(in srgb,var(--arsb-pm-accent) 9%,transparent)}'
 		. $d . ' .sub-menu>li:last-child>a{border-bottom:0}'
 		// Icons and thumbnails.
 		. $p . ' .s21-nav .arsb-menu-icon{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;box-sizing:content-box;width:var(--arsb-pm-icon-size,17px);height:var(--arsb-pm-icon-size,17px);margin-right:8px;color:var(--arsb-pm-icon-color);line-height:0}'
@@ -53,7 +53,7 @@ function s21nz_arsb_pm_css() {
 		// "New" badges.
 		. $p . ' .s21-nav .arsb-menu-new>a>.arsb-menu-new-badge,' . $p . ' .s21-footer .arsb-menu-new>a>.arsb-menu-new-badge{display:inline-flex;align-items:center;justify-content:center;min-width:30px;margin-left:7px;padding:3px 6px;border-radius:999px;background:var(--arsb-pm-badge);color:var(--arsb-pm-badge-text);font-size:10px;font-weight:700;line-height:1}'
 		// Drawer (mobile) links.
-		. $dr . ' a{display:flex;align-items:center;color:var(--s21-menu-text);font-family:var(--arsb-pm-font);font-size:var(--arsb-pm-font-size);font-weight:var(--arsb-pm-font-weight)}'
+		. $dr . ' a{display:flex;align-items:center;color:var(--s21-menu-text);font-family:var(--s21-menu-font,var(--arsb-pm-font));font-size:var(--arsb-pm-font-size);font-weight:var(--arsb-pm-font-weight)}'
 		. $p . ' .s21-menu-toggle{color:var(--s21-menu-accent)}'
 		// Narrower desktops: tighten spacing so the menu stays on one line.
 		. '@media (max-width:1280px){' . $d . ' .s21-menu>li>a{padding:0 9px;font-size:max(14px,calc(var(--s21-menu-size) - 1px))}}'

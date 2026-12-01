@@ -34,6 +34,7 @@ function s21nz_extra_schema() {
 		/* ---- General: typography preset ---- */
 		'font_preset'        => array( 'general', 'type', 'choice', 'site', __( 'Font style', 's21nz-universal' ), array( 'choices' => array(
 			'site'     => __( 'Site default (fonts already used by the site; no extra download)', 's21nz-universal' ),
+			'pro'      => __( 'Professional — Inter + Hind Siliguri (English and Bangla, recommended)', 's21nz-universal' ),
 			'modern'   => __( 'Modern — Inter (clean, very readable)', 's21nz-universal' ),
 			'classic'  => __( 'Classic — Roboto + Roboto Slab headings', 's21nz-universal' ),
 			'friendly' => __( 'Friendly — Poppins + Hind Siliguri (good with Bangla)', 's21nz-universal' ),
@@ -42,6 +43,20 @@ function s21nz_extra_schema() {
 		), 'desc' => __( 'Presets other than "Site default" load the fonts from Google Fonts. Custom font families below override the preset.', 's21nz-universal' ) ) ),
 
 		/* ---- Header: menu style ---- */
+		'menu_layout'        => array( 'header', 'menu', 'choice', 'clean', __( 'Menu style', 's21nz-universal' ), array( 'choices' => array(
+			'clean'   => __( 'Clean underline — logo left, menu right (recommended)', 's21nz-universal' ),
+			'pill'    => __( 'Soft pill — rounded highlight on hover and current page', 's21nz-universal' ),
+			'bar'     => __( 'Two rows — logo on top, menu in a dark bar below', 's21nz-universal' ),
+			'center'  => __( 'Centered — logo in the middle, menu centered below', 's21nz-universal' ),
+			'compact' => __( 'Compact — a "Menu" button opens the full menu (keep a few links with the class s21-keep)', 's21nz-universal' ),
+		), 'desc' => __( 'Desktop header. Phones always use the mobile menu.', 's21nz-universal' ) ) ),
+		'menu_bar_bg'        => array( 'header', 'menu', 'color', '#0b2540', __( 'Two rows: bar color', 's21nz-universal' ), array() ),
+		'menu_dropdown'      => array( 'header', 'menu', 'choice', 'text', __( 'Dropdown items', 's21nz-universal' ), array( 'choices' => array( 'text' => __( 'With text — show the menu item Description under the link', 's21nz-universal' ), 'list' => __( 'Simple list — links only', 's21nz-universal' ) ), 'desc' => __( 'Descriptions: Appearance → Menus → Screen Options → tick "Description", then fill it in for each item.', 's21nz-universal' ) ) ),
+		'menu_mega'          => array( 'header', 'menu', 'text', 'Resources', __( 'Mega menu items', 's21nz-universal' ), array( 'desc' => __( 'Top-level menu items (by name, comma-separated) whose dropdown opens as a wide panel with columns, e.g. Resources. Empty = none. In the menu, a sub-item with the CSS class s21-mega-heading starts a new column; s21-mega-feature makes a highlighted card.', 's21nz-universal' ) ) ),
+		'brand_style'      => array( 'header', 'menu', 'choice', 'stack', __( 'Site name next to the logo', 's21nz-universal' ), array( 'choices' => array( 'stack' => __( 'Two lines — short name (e.g. ARSB) in large letters, full name below', 's21nz-universal' ), 'single' => __( 'One line — full name', 's21nz-universal' ) ), 'desc' => __( 'Shown when "Site title" is ticked (or when there is no logo image).', 's21nz-universal' ) ) ),
+		'brand_short'        => array( 'header', 'menu', 'text', '', __( 'Short name', 's21nz-universal' ), array( 'desc' => __( 'Empty = initials of the site name (Amateur Radio Society of Bangladesh → ARSB).', 's21nz-universal' ) ) ),
+		'menu_icons'         => array( 'header', 'menu', 'check', 0, __( 'Top menu icons', 's21nz-universal' ), array( 'desc' => __( 'Show the ARSB Primary Menu icons on top-level items (dropdowns always keep their icons)', 's21nz-universal' ) ) ),
+		'menu_cta_last'      => array( 'header', 'menu', 'check', 1, __( 'Last item as a button', 's21nz-universal' ), array( 'desc' => __( 'Show the last top-level menu item (e.g. Contact or Join ARSB) as a colored button', 's21nz-universal' ) ) ),
 		'menu_hover'         => array( 'header', 'menu', 'choice', 'soft', __( 'Menu hover effect', 's21nz-universal' ), array( 'choices' => array( 'soft' => __( 'Soft background', 's21nz-universal' ), 'underline' => __( 'Animated underline', 's21nz-universal' ), 'color' => __( 'Color only', 's21nz-universal' ) ) ) ),
 		'menu_active'        => array( 'header', 'menu', 'choice', 'underline', __( 'Current page indicator', 's21nz-universal' ), array( 'choices' => array( 'underline' => __( 'Underline bar', 's21nz-universal' ), 'pill' => __( 'Filled pill', 's21nz-universal' ), 'color' => __( 'Color only', 's21nz-universal' ) ) ) ),
 		'dropdown_style'     => array( 'header', 'menu', 'choice', 'card', __( 'Dropdown style', 's21nz-universal' ), array( 'choices' => array( 'card' => __( 'Card (rounded, shadow)', 's21nz-universal' ), 'flat' => __( 'Flat with accent top line', 's21nz-universal' ), 'dark' => __( 'Dark', 's21nz-universal' ) ) ) ),

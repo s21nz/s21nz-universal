@@ -547,3 +547,93 @@ html.s21-psearch-open { overflow: hidden; }
 @media print {
 	.s21-header, .s21-footer, .s21-sidebar, .s21-scroll-top, .comment-respond { display: none !important; }
 }
+
+/* ==========================================================================
+   1.5.9 — Menu styles, two-line site name, button item, descriptions, mega menu
+   ========================================================================== */
+
+/* Two-line site name: short name large, full name small. */
+.s21-header .s21-title--stack { margin: 0; line-height: 1.1; }
+.s21-header .s21-title--stack a { display: flex; flex-direction: column; color: inherit; text-decoration: none; }
+.s21-header .s21-brand-short { font-family: var(--s21-font-heading, inherit); font-size: 21px; font-weight: 700; line-height: 1.05; letter-spacing: .04em; color: var(--s21-heading, #0b2540); }
+.s21-header .s21-brand-full { margin-top: 3px; font-size: 11.5px; font-weight: 500; line-height: 1.2; letter-spacing: .01em; color: color-mix(in srgb, var(--s21-header-text, #1f2933) 70%, transparent); white-space: nowrap; }
+.s21-header-mobile .s21-brand-short { font-size: 18px; }
+.s21-header-mobile .s21-brand-full { max-width: 150px; font-size: 10px; line-height: 1.25; white-space: normal; }
+@media (max-width: 359px) { .s21-header-mobile .s21-brand-full { display: none; } }
+
+/* Top menu icons off (dropdowns keep theirs). */
+body.s21-menu-noicons .s21-nav--desktop .s21-menu > li:not(.arsb-menu-cta) > a .arsb-menu-icon { display: none !important; }
+
+/* Last item as a button. */
+html body .s21-header .s21-nav--desktop .s21-menu > li.s21-menu-cta > a { display: inline-flex; align-items: center; min-height: 40px; margin-left: 8px; padding: 0 18px; border-radius: 999px; background: var(--s21-menu-accent); color: #fff; box-shadow: 0 6px 14px color-mix(in srgb, var(--s21-menu-accent) 26%, transparent); transition: filter .15s, box-shadow .15s; }
+html body .s21-header .s21-nav--desktop .s21-menu > li.s21-menu-cta > a:hover { filter: brightness(.92); color: #fff; }
+html body .s21-header .s21-nav--desktop .s21-menu > li.s21-menu-cta > a::before, html body .s21-header .s21-nav--desktop .s21-menu > li.s21-menu-cta > a::after { display: none; }
+html body .s21-header .s21-nav--desktop .s21-menu > li.s21-menu-cta > a .arsb-menu-icon { color: inherit; }
+
+/* Dropdown descriptions. */
+.s21-nav .s21-mi { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.s21-nav .s21-mi__t { display: block; }
+.s21-nav .s21-menu-desc { display: block; font-size: 12.5px; font-weight: 400; line-height: 1.35; letter-spacing: 0; text-transform: none; white-space: normal; color: #687786; }
+.s21-nav .sub-menu a:hover .s21-menu-desc { color: #4b5866; }
+body.s21-ddi-list .s21-nav .s21-menu-desc, .s21-nav--drawer .s21-menu-desc { display: none; }
+body.s21-ddi-list .s21-nav--desktop .s21-mega .s21-menu-desc { display: block; }
+body.s21-ddi-text .s21-nav--desktop .s21-menu > li:not(.s21-mega) > .sub-menu { min-width: 290px; }
+body.s21-dd-dark .s21-nav--desktop .s21-menu-desc { color: #94a3b8; }
+
+/* Style: Soft pill. */
+html body.s21-ml-pill .s21-header .s21-nav--desktop .s21-menu > li:not(.arsb-menu-cta) > a { border-radius: 999px; }
+html body.s21-ml-pill .s21-header .s21-nav--desktop .s21-menu > li:not(.arsb-menu-cta) > a::before,
+html body.s21-ml-pill .s21-header .s21-nav--desktop .s21-menu > li:not(.arsb-menu-cta) > a::after { display: none; }
+html body.s21-ml-pill .s21-header .s21-nav--desktop .s21-menu > li:not(.arsb-menu-cta) > a:hover,
+html body.s21-ml-pill .s21-header .s21-nav--desktop .s21-menu > li:not(.arsb-menu-cta):hover > a,
+html body.s21-ml-pill .s21-header .s21-nav--desktop .s21-menu > :is(.current-menu-item, .current-menu-ancestor):not(.arsb-menu-cta) > a { background: color-mix(in srgb, var(--s21-menu-accent) 11%, transparent); color: var(--s21-menu-accent); }
+
+/* Style: Two rows (menu in a dark bar). */
+body.s21-ml-bar .s21-header-desktop .s21-row--main .s21-row__inner { flex-wrap: wrap; row-gap: 0; padding-bottom: 0; }
+body.s21-ml-bar .s21-header-desktop .s21-row--main .s21-zone--center:empty { display: none; }
+body.s21-ml-bar .s21-header-desktop .s21-row--main .s21-zone:has(.s21-nav--desktop) { flex: 1 0 100%; justify-content: flex-start; min-height: 52px; margin-top: 10px; background: var(--s21-bar-bg); box-shadow: 0 0 0 100vmax var(--s21-bar-bg); clip-path: inset(0 -100vmax); }
+body.s21-ml-bar .s21-header-desktop .s21-zone:has(.s21-nav--desktop) .s21-el--search { margin-left: auto; }
+body.s21-ml-bar .s21-header-desktop .s21-nav--desktop .s21-menu > li:not(.arsb-menu-cta) > a { --s21-menu-text: #e6edf5; --s21-menu-accent: #8fe0bb; color: #e6edf5; }
+body.s21-ml-bar .s21-header-desktop .s21-nav--desktop .s21-menu > li:not(.arsb-menu-cta) > a:hover,
+body.s21-ml-bar .s21-header-desktop .s21-nav--desktop .s21-menu > :is(.current-menu-item, .current-menu-ancestor):not(.arsb-menu-cta) > a { color: #fff; }
+body.s21-ml-bar .s21-header-desktop .s21-nav--desktop .s21-menu > li:not(.arsb-menu-cta) > .s21-submenu-toggle { color: #c9d6e3; }
+body.s21-ml-bar .s21-header-desktop .s21-nav--desktop .s21-menu > li:not(.arsb-menu-cta) > a .arsb-menu-icon { color: #8fe0bb; }
+body.s21-ml-bar .s21-header.is-shrunk .s21-header-desktop .s21-row--main .s21-zone:has(.s21-nav--desktop) { margin-top: 4px; min-height: 46px; }
+
+/* Style: Centered. */
+body.s21-ml-center .s21-header-desktop .s21-row--main .s21-row__inner { flex-wrap: wrap; justify-content: center; row-gap: 0; }
+body.s21-ml-center .s21-header-desktop .s21-row--main .s21-zone--center:empty { display: none; }
+body.s21-ml-center .s21-header-desktop .s21-row--main .s21-zone:has(.s21-el--logo) { flex: 1 0 100%; justify-content: center; padding-top: 6px; }
+body.s21-ml-center .s21-header-desktop .s21-row--main .s21-zone:has(.s21-nav--desktop) { flex: 1 0 100%; justify-content: center; margin-top: 8px; border-top: 1px solid var(--s21-border, #e5e7eb); min-height: 52px; }
+body.s21-ml-center .s21-header-desktop .s21-title--stack a { align-items: center; text-align: center; }
+body.s21-ml-center .s21-header.is-shrunk .s21-header-desktop .s21-row--main .s21-zone:has(.s21-el--logo) { display: none; }
+body.s21-ml-center .s21-header.is-shrunk .s21-header-desktop .s21-row--main .s21-zone:has(.s21-nav--desktop) { margin-top: 0; border-top: 0; }
+
+/* Style: Compact ("Menu" button opens the drawer; items with the class s21-keep stay). */
+body.s21-ml-compact .s21-nav--desktop .s21-menu > li:not(.s21-keep):not(.arsb-menu-cta) { display: none; }
+.s21-menu-toggle--desktop { display: none; }
+body.s21-ml-compact .s21-menu-toggle--desktop { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; margin-left: 8px; padding: 0 16px; border: 1px solid var(--s21-border, #d6dde4); border-radius: 999px; background: #fff; color: var(--s21-menu-text, inherit); font: inherit; font-weight: 600; font-size: var(--s21-menu-size, 15px); cursor: pointer; }
+body.s21-ml-compact .s21-menu-toggle--desktop:hover { border-color: var(--s21-menu-accent); color: var(--s21-menu-accent); }
+body.s21-ml-compact .s21-menu-toggle--desktop .s21-icon { width: 18px; height: 18px; }
+body.s21-ml-compact .s21-el--menu_primary { display: flex; align-items: center; }
+
+/* Mega menu (navigation.js builds the columns; plain grid without JS). */
+.s21-nav--desktop .s21-menu > li.s21-mega > .sub-menu.s21-mega-built { display: grid; grid-template-columns: repeat(var(--s21-mega-cols, 3), minmax(0, 1fr)); gap: 26px; width: min(1080px, 96vw); max-width: none; padding: 22px 24px; border-radius: 16px; box-shadow: 0 24px 60px rgba(11, 37, 64, .16); }
+.s21-nav--desktop .s21-menu > li.s21-mega > .sub-menu.s21-mega-built.s21-mega-has-feature { grid-template-columns: repeat(var(--s21-mega-cols, 3), minmax(0, 1fr)) 250px; }
+.s21-nav--desktop .s21-mega-col { min-width: 0; }
+.s21-nav--desktop .s21-mega .s21-mega-h { display: block; margin: 0 0 10px; padding: 0 0 8px; border-bottom: 1px solid #eef2f5; font-size: 11px; font-weight: 700; line-height: 1.2; letter-spacing: .12em; text-transform: uppercase; color: var(--s21-menu-accent); text-decoration: none; }
+.s21-nav--desktop .s21-mega-list { list-style: none; margin: 0; padding: 0; }
+.s21-nav--desktop .s21-mega-list > li { display: block; }
+html body .s21-header .s21-nav--desktop .s21-mega-list > li > a { margin: 0 -10px 2px; padding: 8px 10px; border: 0; border-radius: 10px; font-weight: 600; line-height: 1.3; }
+html body .s21-header .s21-nav--desktop .s21-mega-list > li > a:hover { padding-left: 10px; }
+.s21-nav--desktop .s21-mega-list .s21-submenu-toggle { display: none; }
+.s21-nav--desktop .s21-mega .s21-mega-list .sub-menu { position: static; display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; margin: 0; padding: 2px 0 10px 10px; border: 0; background: none; box-shadow: none; opacity: 1; visibility: visible; transform: none; }
+html body .s21-header .s21-nav--desktop .s21-mega-list .sub-menu a { margin: 0; padding: 3px 9px; border: 0; border-radius: 999px; background: #f1f5f8; font-size: 12px; font-weight: 500; line-height: 1.4; }
+html body .s21-header .s21-nav--desktop .s21-mega-list .sub-menu a:hover { padding-left: 9px; }
+.s21-nav--desktop .s21-mega-list .sub-menu .arsb-menu-icon, .s21-nav--desktop .s21-mega-list .sub-menu .s21-menu-desc { display: none; }
+.s21-nav--desktop .s21-mega > .sub-menu > li.s21-mega-feature { display: flex; }
+html body .s21-header .s21-nav--desktop .s21-mega > .sub-menu > li.s21-mega-feature > a { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; width: 100%; min-height: 180px; margin: 0; padding: 18px; border: 0; border-radius: 14px; background: linear-gradient(160deg, #0b2540, #0f3a5f 70%, #0a5c43); color: #fff; font-size: 17px; font-weight: 700; }
+html body .s21-header .s21-nav--desktop .s21-mega > .sub-menu > li.s21-mega-feature > a::after { content: "→"; margin-top: 12px; padding: 6px 12px; border-radius: 999px; background: #fff; color: #0b2540; font-size: 13px; }
+.s21-nav--desktop .s21-mega-feature .s21-menu-desc { display: block; margin-top: 4px; color: #cfe0ee; font-size: 13px; }
+.s21-nav--desktop .s21-mega-feature .arsb-menu-icon { display: none; }
+.s21-nav--drawer .s21-mega-heading > a { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--s21-menu-accent); pointer-events: none; }

@@ -3,7 +3,7 @@ Contributors: s21nz
 Author: Nazrul Islam (S21NZ), Amateur Radio Society of Bangladesh (ARSB)
 Requires at least: 6.0
 Requires PHP: 7.4
-Stable tag: 1.5.8
+Stable tag: 1.5.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,6 +32,13 @@ Actions: s21nz_before_header, s21nz_after_header, s21nz_before_footer, s21nz_aft
 After editing assets/css/main.css run `node tools/minify-css.js` (or define SCRIPT_DEBUG to load the unminified file).
 
 == Changelog ==
+
+= 1.5.9 =
+* Menu style setting: Clean underline, Soft pill, Two rows (menu in a dark bar), Centered, or Compact (a "Menu" button).
+* Mega menu by item name (default: Resources): sub-items in columns; optional column headings (class s21-mega-heading) and a highlighted card (class s21-mega-feature). Nested pages show as small links.
+* Dropdown items can show the menu item Description under the link.
+* Site name in two lines next to the logo (short name + full name), top menu icons on/off, last menu item as a button.
+* New font preset "Professional — Inter + Hind Siliguri" for English and Bangla; the menu uses the same font.
 
 = 1.5.8 =
 * Social icon style: Outline or Brand (official colours) for the header, top bar and ARSB Homepage footer.

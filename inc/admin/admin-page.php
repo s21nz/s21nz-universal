@@ -412,7 +412,7 @@ function s21nz_admin_tab_header() {
 	s21nz_f_text( 'topbar_text', __( 'Top bar text', 's21nz-universal' ), 'text', __( 'Left side of the top bar, e.g. club call sign and city. Hidden on phones.', 's21nz-universal' ) );
 	s21nz_f_textarea( 'header_html', __( 'Header HTML / Text', 's21nz-universal' ), __( 'Basic HTML and shortcodes allowed (e.g. a phone number or notice).', 's21nz-universal' ) );
 	echo '</table>';
-	echo '<p class="description">' . esc_html__( 'Mega menu: in Appearance → Menus, open "Screen Options", enable "CSS Classes", and add the class s21-mega to a top-level item. Its sub-items are shown as columns.', 's21nz-universal' ) . '</p>';
+	echo '<p class="description">' . esc_html__( 'Mega menu: list the item in "Mega menu items" above, or add the CSS class s21-mega to a top-level item (Appearance → Menus → Screen Options → CSS Classes). Its sub-items are shown in columns. Optional classes on sub-items: s21-mega-heading starts a new column with that heading (use a Custom Link with # as the URL), s21-mega-feature makes a highlighted card. Compact style: add s21-keep to items that should stay visible next to the Menu button.', 's21nz-universal' ) . '</p>';
 }
 
 function s21nz_admin_tab_footer() {

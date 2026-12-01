@@ -23,6 +23,11 @@ function s21nz_features_body_classes( $classes ) {
 	if ( $o['menu_uppercase'] ) {
 		$classes[] = 's21-menu-upper';
 	}
+	$classes[] = 's21-ml-' . $o['menu_layout'];
+	$classes[] = 's21-ddi-' . $o['menu_dropdown'];
+	if ( ! $o['menu_icons'] ) {
+		$classes[] = 's21-menu-noicons';
+	}
 	if ( 'boxed' === $o['site_layout'] ) {
 		$classes[] = 's21-boxed';
 	}
@@ -44,7 +49,7 @@ function s21nz_features_css( $css ) {
 	if ( $preset && '' === $o['font_body'] && '' === $o['font_heading'] ) {
 		$vars .= '--s21-font:' . $preset['body'] . ';--s21-font-heading:' . $preset['heading'] . ';--s21-heading-weight:' . $preset['weight'] . ';--s21-menu-font:' . $preset['body'] . ';';
 	}
-	$vars .= '--s21-boxed-bg:' . $o['boxed_bg'] . ';';
+	$vars .= '--s21-boxed-bg:' . $o['boxed_bg'] . ';--s21-bar-bg:' . $o['menu_bar_bg'] . ';';
 	if ( $o['menu_custom_colors'] ) {
 		$vars .= '--s21-menu-text:' . $o['menu_text'] . ';--s21-menu-accent:' . $o['menu_accent'] . ';';
 	} else {
@@ -283,6 +288,7 @@ function s21nz_features_need_js() {
 
 function s21nz_font_presets() {
 	return array(
+		'pro'      => array( 'family=Inter:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700', '"Inter","Hind Siliguri",system-ui,sans-serif', '"Inter","Hind Siliguri",system-ui,sans-serif', 700 ),
 		'modern'   => array( 'family=Inter:wght@400;500;600;700', '"Inter",system-ui,sans-serif', '"Inter",system-ui,sans-serif', 700 ),
 		'classic'  => array( 'family=Roboto:wght@400;500;700&family=Roboto+Slab:wght@500;700', '"Roboto",system-ui,sans-serif', '"Roboto Slab",Georgia,serif', 700 ),
 		'friendly' => array( 'family=Poppins:wght@400;500;600&family=Hind+Siliguri:wght@400;500;600', '"Poppins","Hind Siliguri",system-ui,sans-serif', '"Poppins","Hind Siliguri",system-ui,sans-serif', 600 ),
@@ -326,3 +332,64 @@ function s21nz_font_preconnect( $urls, $relation ) {
 	return $urls;
 }
 add_filter( 'wp_resource_hints', 's21nz_font_preconnect', 10, 2 );
+
+/* --------------------------------------------------------------------------
+ * Menu (1.5.9): last item as a button, item descriptions
+ * ----------------------------------------------------------------------- */
+
+/**
+ * Mark the last top-level item of the header menu as the call-to-action button.
+ * Uses the class the ARSB Primary Menu plugin already styles (arsb-menu-cta),
+ * so hover and current-page effects skip it everywhere.
+ *
+ * @param array    $items Menu items.
+ * @param stdClass $args  wp_nav_menu() arguments.
+ * @return array
+ */
+function s21nz_menu_cta_last( $items, $args ) {
+	if ( empty( $args->theme_location ) || ! in_array( $args->theme_location, array( 'primary', 'mobile' ), true ) ) {
+		return $items;
+	}
+	// Mega menu by item name (setting "Mega menu items"), same as adding the class s21-mega.
+	$mega = array_filter( array_map( 'trim', explode( ',', strtolower( (string) s21nz_opt( 'menu_mega' ) ) ) ) );
+	$last = null;
+	foreach ( $items as $item ) {
+		if ( empty( $item->menu_item_parent ) ) {
+			$last = $item;
+			if ( $mega && is_array( $item->classes ) && in_array( strtolower( trim( wp_strip_all_tags( (string) $item->title ) ) ), $mega, true ) ) {
+				$item->classes[] = 's21-mega';
+			}
+		}
+	}
+	if ( ! s21nz_opt( 'menu_cta_last' ) ) {
+		return $items;
+	}
+	if ( $last && is_array( $last->classes ) && ! in_array( 'arsb-menu-cta', $last->classes, true ) ) {
+		$last->classes[] = 'arsb-menu-cta';
+		$last->classes[] = 's21-menu-cta';
+	}
+	return $items;
+}
+add_filter( 'wp_nav_menu_objects', 's21nz_menu_cta_last', 10, 2 );
+
+/**
+ * Dropdown items: the menu item's Description under its title.
+ * Runs early, so plugins that prepend an icon keep it outside this wrapper.
+ *
+ * @param string   $title Item title (HTML).
+ * @param WP_Post  $item  Menu item.
+ * @param stdClass $args  wp_nav_menu() arguments.
+ * @param int      $depth Depth.
+ * @return string
+ */
+function s21nz_menu_item_desc( $title, $item, $args, $depth ) {
+	if ( $depth < 1 || empty( $item->description ) || empty( $args->theme_location ) || 'footer' === $args->theme_location ) {
+		return $title;
+	}
+	$desc = trim( wp_strip_all_tags( (string) $item->description ) );
+	if ( '' === $desc ) {
+		return $title;
+	}
+	return '<span class="s21-mi"><span class="s21-mi__t">' . $title . '</span><span class="s21-menu-desc">' . esc_html( wp_trim_words( $desc, 14, '…' ) ) . '</span></span>';
+}
+add_filter( 'nav_menu_item_title', 's21nz_menu_item_desc', 5, 4 );
