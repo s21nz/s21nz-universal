@@ -178,7 +178,9 @@ html.s21-fit-3 .s21-header-mobile { display: block; }
 /* Still taller than the screen: scroll inside the dropdown so every item can be reached. */
 .s21-nav--desktop .sub-menu.s21-sub-scroll { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 
-/* Optional mega menu: add CSS class "s21-mega" to a top-level menu item. */
+/* Optional mega menu: add CSS class "s21-mega" to a top-level menu item.
+   Nested lists use visibility: inherit (not visible), so while the panel is closed
+   they are hidden too and cannot catch the mouse over the page below. */
 .s21-nav--desktop .s21-menu > li.s21-mega { position: static; }
 .s21-nav--desktop .s21-menu > li.s21-mega > .sub-menu {
 	left: 50%; transform: translate(-50%, 6px); width: min(var(--s21-container), 96vw);
@@ -188,7 +190,7 @@ html.s21-fit-3 .s21-header-mobile { display: block; }
 .s21-nav--desktop .s21-menu > li.s21-mega:focus-within > .sub-menu,
 .s21-nav--desktop .s21-menu > li.s21-mega.is-open > .sub-menu { transform: translate(-50%, 0); }
 .s21-nav--desktop .s21-mega > .sub-menu > li > a { font-weight: 600; }
-.s21-nav--desktop .s21-mega .sub-menu .sub-menu { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; border: 0; padding: 0 0 0 8px; min-width: 0; }
+.s21-nav--desktop .s21-mega .sub-menu .sub-menu { position: static; opacity: 1; visibility: inherit; transform: none; box-shadow: none; border: 0; padding: 0 0 0 8px; min-width: 0; }
 
 /* Search */
 .s21-search-toggle { position: relative; }
@@ -626,7 +628,7 @@ body.s21-ml-compact .s21-el--menu_primary { display: flex; align-items: center; 
 html body .s21-header .s21-nav--desktop .s21-mega-list > li > a { margin: 0 -10px 2px; padding: 8px 10px; border: 0; border-radius: 10px; font-weight: 600; line-height: 1.3; }
 html body .s21-header .s21-nav--desktop .s21-mega-list > li > a:hover { padding-left: 10px; }
 .s21-nav--desktop .s21-mega-list .s21-submenu-toggle { display: none; }
-.s21-nav--desktop .s21-mega .s21-mega-list .sub-menu { position: static; display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; margin: 0; padding: 2px 0 10px 10px; border: 0; background: none; box-shadow: none; opacity: 1; visibility: visible; transform: none; }
+.s21-nav--desktop .s21-mega .s21-mega-list .sub-menu { position: static; display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; margin: 0; padding: 2px 0 10px 10px; border: 0; background: none; box-shadow: none; opacity: 1; visibility: inherit; transform: none; }
 html body .s21-header .s21-nav--desktop .s21-mega-list .sub-menu a { margin: 0; padding: 3px 9px; border: 0; border-radius: 999px; background: #f1f5f8; font-size: 12px; font-weight: 500; line-height: 1.4; }
 html body .s21-header .s21-nav--desktop .s21-mega-list .sub-menu a:hover { padding-left: 9px; }
 .s21-nav--desktop .s21-mega-list .sub-menu .arsb-menu-icon, .s21-nav--desktop .s21-mega-list .sub-menu .s21-menu-desc { display: none; }
