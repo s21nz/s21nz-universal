@@ -60,6 +60,36 @@
 			ul.className = 's21-mega-list';
 			col.items.forEach( function ( item ) {
 				ul.appendChild( item );
+				// Long nested lists: first 4 pages, then "more →" to the parent page.
+				var sub = item.querySelector( ':scope > .sub-menu' );
+				var parent = item.querySelector( ':scope > a' );
+				if ( sub && sub.children.length > 5 ) {
+					var hidden = Array.prototype.slice.call( sub.children, 4 );
+					hidden.forEach( function ( li ) {
+						li.classList.add( 's21-mega-more-hidden' );
+					} );
+					var more = doc.createElement( 'li' );
+					more.className = 's21-mega-more';
+					var link = doc.createElement( 'a' );
+					var href = parent ? parent.getAttribute( 'href' ) : '';
+					link.href = href || '#';
+					link.textContent = '+' + hidden.length + ' more';
+					// No real parent page: show the rest in place instead.
+					if ( ! href || '#' === href ) {
+						link.setAttribute( 'role', 'button' );
+						link.addEventListener( 'click', function ( e ) {
+							e.preventDefault();
+							hidden.forEach( function ( li ) {
+								li.classList.remove( 's21-mega-more-hidden' );
+							} );
+							more.parentNode.removeChild( more );
+						} );
+					} else {
+						link.textContent += ' →';
+					}
+					more.appendChild( link );
+					sub.appendChild( more );
+				}
 			} );
 			li.appendChild( ul );
 			panel.appendChild( li );

@@ -64,11 +64,11 @@ function s21nz_customizer_fields() {
 		// Menu style.
 		'menu_layout'        => array( 's21nz_menu', 'select', __( 'Menu style', 's21nz-universal' ), 'refresh', $ch( 'menu_layout' ) ),
 		'menu_bar_bg'        => array( 's21nz_menu', 'color', __( 'Two rows: bar color', 's21nz-universal' ), 'refresh' ),
-		'menu_dropdown'      => array( 's21nz_menu', 'select', __( 'Dropdown items', 's21nz-universal' ), 'refresh', $ch( 'menu_dropdown' ) ),
+		'menu_desc'          => array( 's21nz_menu', 'select', __( 'Dropdown descriptions', 's21nz-universal' ), 'refresh', $ch( 'menu_desc' ) ),
 		'menu_mega'          => array( 's21nz_menu', 'text', __( 'Mega menu items (names, comma-separated)', 's21nz-universal' ), 'refresh' ),
 		'brand_style'        => array( 's21nz_menu', 'select', __( 'Site name next to the logo', 's21nz-universal' ), 'refresh', $ch( 'brand_style' ) ),
 		'brand_short'        => array( 's21nz_menu', 'text', __( 'Short name (empty = initials)', 's21nz-universal' ), 'refresh' ),
-		'menu_icons'         => array( 's21nz_menu', 'checkbox', __( 'Icons on top menu items', 's21nz-universal' ), 'refresh' ),
+		'menu_top_icons'     => array( 's21nz_menu', 'checkbox', __( 'Icons on top menu items', 's21nz-universal' ), 'refresh' ),
 		'menu_cta_last'      => array( 's21nz_menu', 'checkbox', __( 'Last menu item as a button', 's21nz-universal' ), 'refresh' ),
 		'menu_hover'       => array( 's21nz_menu', 'select', __( 'Hover effect', 's21nz-universal' ), 'refresh', $ch( 'menu_hover' ) ),
 		'menu_active'        => array( 's21nz_menu', 'select', __( 'Current page indicator', 's21nz-universal' ), 'refresh', $ch( 'menu_active' ) ),

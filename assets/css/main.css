@@ -576,7 +576,6 @@ html body .s21-header .s21-nav--desktop .s21-menu > li.s21-menu-cta > a .arsb-me
 .s21-nav .s21-menu-desc { display: block; font-size: 12.5px; font-weight: 400; line-height: 1.35; letter-spacing: 0; text-transform: none; white-space: normal; color: #687786; }
 .s21-nav .sub-menu a:hover .s21-menu-desc { color: #4b5866; }
 body.s21-ddi-list .s21-nav .s21-menu-desc, .s21-nav--drawer .s21-menu-desc { display: none; }
-body.s21-ddi-list .s21-nav--desktop .s21-mega .s21-menu-desc { display: block; }
 body.s21-ddi-text .s21-nav--desktop .s21-menu > li:not(.s21-mega) > .sub-menu { min-width: 290px; }
 body.s21-dd-dark .s21-nav--desktop .s21-menu-desc { color: #94a3b8; }
 
@@ -637,3 +636,19 @@ html body .s21-header .s21-nav--desktop .s21-mega > .sub-menu > li.s21-mega-feat
 .s21-nav--desktop .s21-mega-feature .s21-menu-desc { display: block; margin-top: 4px; color: #cfe0ee; font-size: 13px; }
 .s21-nav--desktop .s21-mega-feature .arsb-menu-icon { display: none; }
 .s21-nav--drawer .s21-mega-heading > a { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--s21-menu-accent); pointer-events: none; }
+
+/* 1.5.10 — menu polish: top icons beside the text, even icon tiles in the mega menu. */
+html body .s21-header .s21-nav--desktop .s21-menu > li > a { min-height: 42px; padding: 0 11px; border-radius: 10px; }
+html body .s21-header .s21-nav--desktop .s21-menu > li:not(.arsb-menu-cta) > a .arsb-menu-icon { width: 17px; height: 17px; margin-right: 7px; color: var(--s21-menu-accent); opacity: .9; }
+body.s21-ma-underline .s21-nav--desktop .s21-menu > :is(.current-menu-item, .current-menu-ancestor):not(.arsb-menu-cta) > a::after { left: 11px; right: 11px; bottom: 4px; height: 2px; border-radius: 2px; }
+.s21-nav--desktop .s21-menu > li > .s21-submenu-toggle { margin-left: -8px; }
+html body .s21-header .s21-nav--desktop .s21-mega-list > li > a { align-items: center; }
+html body .s21-header .s21-nav--desktop .s21-mega-list > li > a .arsb-menu-icon { box-sizing: border-box; width: 36px; height: 36px; margin-right: 12px; padding: 9px; border-radius: 10px; background: color-mix(in srgb, var(--s21-menu-accent) 10%, #fff); color: var(--s21-menu-accent); box-shadow: none; }
+html body .s21-header .s21-nav--desktop .s21-mega-list > li > a .arsb-menu-icon.arsb-menu-thumb { padding: 0; }
+html body .s21-header .s21-nav--desktop .s21-mega-list > li > a .arsb-menu-thumb img { border-radius: 10px; }
+html body .s21-header .s21-nav--desktop .s21-mega-list > li > a:hover { background: color-mix(in srgb, var(--s21-menu-accent) 6%, #fff); }
+.s21-nav--desktop .s21-mega .s21-mega-list .sub-menu { padding: 0 0 10px 48px; }
+.s21-nav--desktop .s21-mega .s21-mega-list .sub-menu > li.s21-mega-more-hidden { display: none; }
+html body .s21-header .s21-nav--desktop .s21-mega-list .sub-menu > li.s21-mega-more > a { background: none; color: var(--s21-menu-accent); font-weight: 600; }
+.s21-nav--desktop .s21-menu > li.s21-mega > .sub-menu.s21-mega-built { gap: 20px 30px; padding: 24px 26px; }
+body .s21-nav--desktop .s21-mega-feature .s21-menu-desc { display: block; }

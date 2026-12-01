@@ -24,8 +24,8 @@ function s21nz_features_body_classes( $classes ) {
 		$classes[] = 's21-menu-upper';
 	}
 	$classes[] = 's21-ml-' . $o['menu_layout'];
-	$classes[] = 's21-ddi-' . $o['menu_dropdown'];
-	if ( ! $o['menu_icons'] ) {
+	$classes[] = 's21-ddi-' . $o['menu_desc'];
+	if ( ! $o['menu_top_icons'] ) {
 		$classes[] = 's21-menu-noicons';
 	}
 	if ( 'boxed' === $o['site_layout'] ) {

@@ -3,7 +3,7 @@ Contributors: s21nz
 Author: Nazrul Islam (S21NZ), Amateur Radio Society of Bangladesh (ARSB)
 Requires at least: 6.0
 Requires PHP: 7.4
-Stable tag: 1.5.9
+Stable tag: 1.5.10
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,6 +32,11 @@ Actions: s21nz_before_header, s21nz_after_header, s21nz_before_footer, s21nz_aft
 After editing assets/css/main.css run `node tools/minify-css.js` (or define SCRIPT_DEBUG to load the unminified file).
 
 == Changelog ==
+
+= 1.5.10 =
+* Top menu icons are on by default again, sized and spaced beside the text.
+* Mega menu: every link gets the same rounded icon tile; long nested lists show 4 pages and a "+N more" link.
+* Dropdown descriptions are off by default (WordPress copies page excerpts into menu descriptions); turn on under Header → Dropdown descriptions.
 
 = 1.5.9 =
 * Menu style setting: Clean underline, Soft pill, Two rows (menu in a dark bar), Centered, or Compact (a "Menu" button).
