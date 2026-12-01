@@ -3,7 +3,7 @@ Contributors: s21nz
 Author: Nazrul Islam (S21NZ), Amateur Radio Society of Bangladesh (ARSB)
 Requires at least: 6.0
 Requires PHP: 7.4
-Stable tag: 1.6.0
+Stable tag: 1.6.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,6 +32,11 @@ Actions: s21nz_before_header, s21nz_after_header, s21nz_before_footer, s21nz_aft
 After editing assets/css/main.css run `node tools/minify-css.js` (or define SCRIPT_DEBUG to load the unminified file).
 
 == Changelog ==
+
+= 1.6.1 =
+* Single posts: Previous / Next links are now cards with the post's Featured image (an ARSB-colored box when a post has none), category and date.
+* View count (Post Views Counter) and Share buttons together in one bar.
+* "More from ARSB" picture cards under each post (on by default; same category, filled up with the latest posts), with a "View all" link. Title and source can be changed under Blog → Single posts.
 
 = 1.6.0 =
 * Header settings: new "Menu design" card — ready-made looks (ARSB Professional, Simple, Bold bar) that fill in all menu settings in one click, a picture-based layout picker, a few basics (icons, button, two-line name, font), a mega menu picker from your menu items, a short guide, and the rest under "More options". Options that do not apply are hidden.

@@ -199,62 +199,169 @@ function s21nz_share_buttons() {
 		'telegram' => array( 'Telegram', 'https://t.me/share/url?url=' . $url . '&text=' . $title ),
 		'email'    => array( __( 'Email', 's21nz-universal' ), 'mailto:?subject=' . $title . '&body=' . $url ),
 	);
-	echo '<div class="s21-share"><span class="s21-share__label">' . esc_html__( 'Share:', 's21nz-universal' ) . '</span><ul>';
+	echo '<div class="s21-post-bar">' . s21nz_post_views_pill() . '<div class="s21-share"><span class="s21-share__label">' . esc_html__( 'Share:', 's21nz-universal' ) . '</span><ul>'; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in the helper.
 	foreach ( $nets as $key => $n ) {
 		$target = 'email' === $key ? '' : ' target="_blank" rel="noopener nofollow"';
 		echo '<li><a class="s21-share__btn s21-share__btn--' . esc_attr( $key ) . '" href="' . esc_url( $n[1], array( 'http', 'https', 'mailto' ) ) . '"' . $target . ' aria-label="' . esc_attr( $n[0] ) . '">' . s21nz_icon( $key ) . '</a></li>'; // phpcs:ignore WordPress.Security.EscapeOutput
 	}
 	echo '<li><button type="button" class="s21-share__btn s21-share__btn--copy" data-s21-copy="' . esc_url( get_permalink() ) . '" data-s21-copied="' . esc_attr__( 'Link copied', 's21nz-universal' ) . '" aria-label="' . esc_attr__( 'Copy link', 's21nz-universal' ) . '">' . s21nz_icon( 'link' ) . '</button></li>'; // phpcs:ignore WordPress.Security.EscapeOutput
-	echo '</ul></div>';
+	echo '</ul></div></div>';
+}
+
+/**
+ * Picture (Featured image) or an ARSB-colored placeholder with the short site name.
+ *
+ * @param WP_Post $post Post.
+ * @param string  $size Image size.
+ * @param string  $class CSS class.
+ * @return string HTML.
+ */
+function s21nz_post_picture( $post, $size, $class ) {
+	$img = get_the_post_thumbnail( $post, $size, array( 'class' => $class, 'loading' => 'lazy', 'alt' => '' ) );
+	if ( $img ) {
+		return $img;
+	}
+	$name  = get_bloginfo( 'name' );
+	$short = trim( (string) s21nz_opt( 'brand_short' ) );
+	if ( '' === $short && function_exists( 's21nz_short_site_name' ) ) {
+		$short = s21nz_short_site_name( $name );
+	}
+	return '<span class="' . esc_attr( $class ) . ' s21-ph" aria-hidden="true">' . esc_html( '' !== $short ? $short : $name ) . '</span>';
+}
+
+/**
+ * "Category · date" line.
+ *
+ * @param WP_Post $post Post.
+ */
+function s21nz_post_card_meta( $post ) {
+	$cats = get_the_category( $post->ID );
+	$bits = array();
+	if ( $cats ) {
+		$bits[] = $cats[0]->name;
+	}
+	$bits[] = get_the_date( '', $post );
+	return implode( ' · ', $bits );
 }
 
 function s21nz_related_posts() {
-	if ( ! s21nz_opt( 'related' ) || ! is_singular( 'post' ) ) {
+	if ( ! s21nz_opt( 'related_posts' ) || ! is_singular( 'post' ) ) {
 		return;
 	}
-	$id   = get_queried_object_id();
-	$cats = wp_get_post_categories( $id );
-	if ( ! $cats ) {
-		return;
-	}
-	$q = new WP_Query(
-		array(
-			'category__in'           => $cats,
-			'post__not_in'           => array( $id ),
-			'posts_per_page'         => (int) s21nz_opt( 'related_count' ),
-			'ignore_sticky_posts'    => true,
-			'no_found_rows'          => true,
-			'update_post_term_cache' => false,
-		)
+	$id    = get_queried_object_id();
+	$count = (int) s21nz_opt( 'related_count' );
+	$cats  = wp_get_post_categories( $id );
+	$args  = array(
+		'post_type'              => 'post',
+		'post__not_in'           => array( $id ),
+		'posts_per_page'         => $count,
+		'ignore_sticky_posts'    => true,
+		'no_found_rows'          => true,
 	);
-	if ( ! $q->have_posts() ) {
+	$all_url = '';
+	if ( 'category' === s21nz_opt( 'related_source' ) && $cats ) {
+		$args['category__in'] = $cats;
+		$all_url              = get_category_link( $cats[0] );
+	}
+	$q = new WP_Query( $args );
+	if ( $q->post_count < $count && ! empty( $args['category__in'] ) ) {
+		// Not enough in the same category: fill up with the latest posts.
+		$have = wp_list_pluck( $q->posts, 'ID' );
+		unset( $args['category__in'] );
+		$args['post__not_in']   = array_merge( array( $id ), $have );
+		$args['posts_per_page'] = $count - $q->post_count;
+		$more                   = get_posts( $args );
+		$q->posts               = array_merge( $q->posts, $more );
+		$q->post_count          = count( $q->posts );
+	}
+	if ( ! $q->post_count ) {
 		return;
 	}
-	echo '<section class="s21-related"><h2 class="s21-related__title">' . esc_html__( 'Related posts', 's21nz-universal' ) . '</h2><div class="s21-related__grid">';
-	while ( $q->have_posts() ) {
-		$q->the_post();
-		echo '<a class="s21-related__item" href="' . esc_url( get_permalink() ) . '">';
-		if ( has_post_thumbnail() ) {
-			the_post_thumbnail( 'medium_large', array( 'loading' => 'lazy', 'alt' => '' ) );
+	if ( '' === $all_url && get_option( 'page_for_posts' ) ) {
+		$all_url = get_permalink( (int) get_option( 'page_for_posts' ) );
+	}
+	$title = (string) s21nz_opt( 'related_title' );
+	echo '<section class="s21-related s21-related--cards"><div class="s21-related__head"><h2 class="s21-related__title">' . esc_html( '' !== $title ? $title : __( 'Related posts', 's21nz-universal' ) ) . '</h2>';
+	if ( $all_url ) {
+		echo '<a class="s21-related__all" href="' . esc_url( $all_url ) . '">' . esc_html__( 'View all', 's21nz-universal' ) . ' <span aria-hidden="true">→</span></a>';
+	}
+	echo '</div><div class="s21-related__grid">';
+	foreach ( $q->posts as $p ) {
+		$cats = get_the_category( $p->ID );
+		echo '<a class="s21-rc" href="' . esc_url( get_permalink( $p ) ) . '">';
+		echo s21nz_post_picture( $p, 'medium_large', 's21-rc__img' ); // phpcs:ignore WordPress.Security.EscapeOutput -- core image HTML / escaped placeholder.
+		echo '<span class="s21-rc__b">';
+		if ( $cats ) {
+			echo '<span class="s21-rc__cat">' . esc_html( $cats[0]->name ) . '</span>';
 		}
-		echo '<span class="s21-related__date">' . esc_html( get_the_date() ) . '</span>';
-		echo '<span class="s21-related__name">' . esc_html( get_the_title() ) . '</span></a>';
+		echo '<span class="s21-rc__t">' . esc_html( get_the_title( $p ) ) . '</span>';
+		echo '<span class="s21-rc__m">' . esc_html( get_the_date( '', $p ) ) . '</span>';
+		echo '</span></a>';
 	}
 	echo '</div></section>';
 	wp_reset_postdata();
+}
+
+/**
+ * One Previous / Next card.
+ *
+ * @param WP_Post|null $post Post.
+ * @param string       $dir  prev|next.
+ * @return string HTML.
+ */
+function s21nz_post_nav_card( $post, $dir ) {
+	if ( ! $post ) {
+		return '<span class="s21-pn s21-pn--empty" aria-hidden="true"></span>';
+	}
+	$label = 'prev' === $dir ? '← ' . __( 'Previous post', 's21nz-universal' ) : __( 'Next post', 's21nz-universal' ) . ' →';
+	return '<a class="s21-pn s21-pn--' . esc_attr( $dir ) . '" href="' . esc_url( get_permalink( $post ) ) . '" rel="' . esc_attr( $dir ) . '">'
+		. s21nz_post_picture( $post, 'medium', 's21-pn__img' )
+		. '<span class="s21-pn__txt"><span class="s21-pn__lbl">' . esc_html( $label ) . '</span>'
+		. '<span class="s21-pn__t">' . esc_html( get_the_title( $post ) ) . '</span>'
+		. '<span class="s21-pn__m">' . esc_html( s21nz_post_card_meta( $post ) ) . '</span></span></a>';
 }
 
 function s21nz_post_navigation() {
 	if ( ! s21nz_opt( 'post_nav' ) || ! is_singular( 'post' ) ) {
 		return;
 	}
-	the_post_navigation(
-		array(
-			'prev_text' => '<span class="nav-subtitle">' . esc_html__( 'Previous', 's21nz-universal' ) . '</span> <span class="nav-title">%title</span>',
-			'next_text' => '<span class="nav-subtitle">' . esc_html__( 'Next', 's21nz-universal' ) . '</span> <span class="nav-title">%title</span>',
-		)
-	);
+	$prev = get_previous_post();
+	$next = get_next_post();
+	if ( ! $prev && ! $next ) {
+		return;
+	}
+	echo '<nav class="s21-postnav" aria-label="' . esc_attr__( 'More posts', 's21nz-universal' ) . '">'
+		. s21nz_post_nav_card( $prev ? $prev : null, 'prev' ) // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in the card.
+		. s21nz_post_nav_card( $next ? $next : null, 'next' ) // phpcs:ignore WordPress.Security.EscapeOutput
+		. '</nav>';
 }
+
+/**
+ * View count (Post Views Counter) for the Share bar, or ''.
+ */
+function s21nz_post_views_pill() {
+	if ( ! s21nz_opt( 'post_views_bar' ) || ! function_exists( 'pvc_get_post_views' ) ) {
+		return '';
+	}
+	$views = (int) pvc_get_post_views( get_the_ID() );
+	return '<span class="s21-views-pill"><svg class="s21-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V14M10 20V8M16 20V4"/></svg>'
+		/* translators: %s: number of views */
+		. esc_html( sprintf( __( '%s views', 's21nz-universal' ), number_format_i18n( $views ) ) ) . '</span>';
+}
+
+/**
+ * The plugin's own count is printed inside the post content; hide it there when
+ * the Share bar shows it.
+ *
+ * @param array $classes Body classes.
+ */
+function s21nz_views_bar_body_class( $classes ) {
+	if ( is_singular( 'post' ) && s21nz_opt( 'post_views_bar' ) && s21nz_opt( 'share' ) && function_exists( 'pvc_get_post_views' ) ) {
+		$classes[] = 's21-views-in-bar';
+	}
+	return $classes;
+}
+add_filter( 'body_class', 's21nz_views_bar_body_class' );
 
 /**
  * Everything printed after a single post's content.

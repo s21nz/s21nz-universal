@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'S21NZ_VERSION', '1.6.0' );
+define( 'S21NZ_VERSION', '1.6.1' );
 define( 'S21NZ_MIN_PHP', '7.4' );
 define( 'S21NZ_MIN_WP', '6.0' );
 define( 'S21NZ_DIR', get_template_directory() );

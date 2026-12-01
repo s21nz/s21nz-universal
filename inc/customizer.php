@@ -93,7 +93,7 @@ function s21nz_customizer_fields() {
 		'excerpt_words'      => array( 's21nz_blog', 'number', __( 'Excerpt length (words)', 's21nz-universal' ), 'refresh' ),
 		'breadcrumbs'        => array( 's21nz_blog', 'select', __( 'Breadcrumbs', 's21nz-universal' ), 'refresh', $ch( 'breadcrumbs' ) ),
 		'share'              => array( 's21nz_blog', 'checkbox', __( 'Share buttons under posts', 's21nz-universal' ), 'refresh' ),
-		'related'            => array( 's21nz_blog', 'checkbox', __( 'Related posts', 's21nz-universal' ), 'refresh' ),
+		'related_posts'      => array( 's21nz_blog', 'checkbox', __( 'More posts under each post', 's21nz-universal' ), 'refresh' ),
 	);
 }
 
