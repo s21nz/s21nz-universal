@@ -370,13 +370,8 @@ function s21nz_admin_tab_header() {
 	s21nz_f_check( 'logo_title', __( 'Site title', 's21nz-universal' ), __( 'Show the site title next to the logo image', 's21nz-universal' ) );
 	echo '</table>';
 
-	echo '<h2>' . esc_html__( 'Menu style', 's21nz-universal' ) . '</h2>';
-	if ( wp_style_is( 'arsb-primary-menu', 'registered' ) || s21nz_is_plugin_active( 'arsb-primary-menu' ) ) {
-		echo '<p class="description">' . esc_html__( 'ARSB Primary Menu is active: its icons, thumbnails and fonts are kept; the effects and colors below apply on top.', 's21nz-universal' ) . '</p>';
-	}
-	echo '<table class="form-table" role="presentation">';
-	s21nz_extra_fields( 'header', 'menu' );
-	echo '</table>';
+	// Menu design card (since 1.6.0): ready-made looks, layout picker, basics, more options.
+	s21nz_admin_menu_design();
 	echo '<h2>' . esc_html__( 'Search', 's21nz-universal' ) . '</h2>';
 	echo '<p class="description">' . esc_html__( 'Applies to the "Search" element in the builder above. Instant results use WordPress\'s own search (posts, pages and other public content); nothing is sent to other services.', 's21nz-universal' ) . '</p>';
 	echo '<table class="form-table" role="presentation">';

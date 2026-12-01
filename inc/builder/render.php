@@ -125,6 +125,12 @@ function s21nz_render_native_header() {
 		echo '<div class="s21-drawer__backdrop" data-s21-close></div>';
 		echo '<div class="s21-drawer__panel" role="dialog" aria-modal="true" aria-label="' . esc_attr__( 'Menu', 's21nz-universal' ) . '">';
 		echo '<button type="button" class="s21-drawer__close" data-s21-close>' . s21nz_icon( 'close' ) . '<span class="screen-reader-text">' . esc_html__( 'Close menu', 's21nz-universal' ) . '</span></button>'; // phpcs:ignore WordPress.Security.EscapeOutput
+		// Logo and site name at the top of the phone menu (since 1.6.0).
+		if ( ! in_array( 'logo', $mobile['drawer'], true ) ) {
+			echo '<div class="s21-drawer__brand">';
+			s21nz_render_element( 'logo', 'drawer' );
+			echo '</div>';
+		}
 		foreach ( $mobile['drawer'] as $el ) {
 			s21nz_render_element( $el, 'drawer' );
 		}

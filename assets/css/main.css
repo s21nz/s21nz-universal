@@ -654,3 +654,39 @@ html body .s21-header .s21-nav--desktop .s21-mega-list > li > a:hover { backgrou
 html body .s21-header .s21-nav--desktop .s21-mega-list .sub-menu > li.s21-mega-more > a { background: none; color: var(--s21-menu-accent); font-weight: 600; }
 .s21-nav--desktop .s21-menu > li.s21-mega > .sub-menu.s21-mega-built { gap: 20px 30px; padding: 24px 26px; }
 body .s21-nav--desktop .s21-mega-feature .s21-menu-desc { display: block; }
+
+/* 1.6.0 — phone menu (drawer) redesign and matching dropdown icon tiles. */
+.s21-drawer__panel { padding: 14px 16px 20px; gap: 14px; }
+.s21-drawer__close { top: 12px; right: 10px; border-radius: 8px; }
+.s21-drawer__close:hover { background: color-mix(in srgb, var(--s21-menu-accent) 8%, transparent); }
+.s21-drawer__brand { order: -3; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 44px 12px 0; border-bottom: 1px solid var(--s21-border); }
+.s21-drawer__brand .s21-el { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.s21-drawer__brand .custom-logo-link { flex: none; line-height: 0; }
+.s21-drawer__brand .custom-logo { width: 44px; height: auto; }
+.s21-drawer__brand .site-title { margin: 0; min-width: 0; font-size: 1rem; line-height: 1.2; }
+.s21-drawer__brand .site-title a { color: inherit; text-decoration: none; }
+.s21-drawer__brand .s21-brand-short { font-size: 18px; }
+.s21-drawer__brand .s21-brand-full { max-width: 190px; font-size: 10.5px; white-space: normal; }
+.s21-drawer__panel > .s21-el--search { order: -2; }
+.s21-drawer .s21-psearch-trigger.s21-psearch-trigger--wide { display: flex; width: 100%; gap: 10px; padding: 11px 14px; border: 1px solid var(--s21-border); border-radius: 999px; background: #f6f8fa; color: #6b7280; }
+.s21-drawer .s21-psearch-trigger--wide .s21-psearch-trigger__text { display: inline; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.s21-drawer .s21-search-form .search-field { border-radius: 999px; }
+html body .s21-drawer .s21-nav--drawer .s21-menu--vertical > li { border-bottom: 0; }
+html body .s21-drawer .s21-nav--drawer .s21-menu--vertical > li > a { padding: 11px 10px; border-radius: 10px; font-weight: 600; }
+html body .s21-drawer .s21-nav--drawer .s21-menu--vertical > li:not(.arsb-menu-cta) > a:hover { background: color-mix(in srgb, var(--s21-menu-accent) 6%, transparent); }
+html body .s21-drawer .s21-nav--drawer .s21-menu--vertical > :is(.current-menu-item, .current-menu-ancestor):not(.arsb-menu-cta) > a { background: color-mix(in srgb, var(--s21-menu-accent) 11%, transparent); color: var(--s21-menu-accent); }
+html body .s21-drawer .s21-nav--drawer .s21-menu--vertical .s21-submenu-toggle { border-radius: 8px; }
+html body .s21-drawer .s21-nav--drawer .s21-menu--vertical .sub-menu { margin: 0 0 6px 20px; padding: 2px 0 2px 10px; border-left: 2px solid color-mix(in srgb, var(--s21-menu-accent) 18%, transparent); }
+html body .s21-drawer .s21-nav--drawer .s21-menu--vertical .sub-menu li { border: 0; }
+html body .s21-drawer .s21-nav--drawer .s21-menu--vertical .sub-menu a { padding: 8px 8px; border-radius: 8px; font-size: 14.5px; font-weight: 500; }
+html body .s21-drawer .s21-nav--drawer .sub-menu .arsb-menu-icon { box-sizing: border-box; width: 30px; height: 30px; margin-right: 10px; padding: 7px; border-radius: 8px; }
+html body .s21-drawer .s21-nav--drawer .sub-menu .arsb-menu-icon.arsb-menu-thumb { padding: 0; }
+html body .s21-drawer .s21-nav--drawer .s21-menu--vertical > li.s21-menu-cta { margin-top: 8px; }
+html body .s21-drawer .s21-nav--drawer .s21-menu--vertical > li.s21-menu-cta > a { display: flex; align-items: center; justify-content: center; min-height: 46px; border-radius: 999px; background: var(--s21-menu-accent); color: #fff; }
+.s21-drawer__panel > .s21-el--social { display: flex; justify-content: center; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--s21-border); }
+.s21-nav--drawer .s21-mega-heading > a { padding-top: 14px; }
+
+/* Desktop dropdowns: same rounded icon tiles as the mega menu. */
+html body .s21-header .s21-nav--desktop .s21-menu > li:not(.s21-mega) .sub-menu a .arsb-menu-icon { box-sizing: border-box; width: 36px; height: 36px; margin-right: 12px; padding: 9px; border-radius: 10px; background: color-mix(in srgb, var(--s21-menu-accent) 10%, #fff); color: var(--s21-menu-accent); box-shadow: none; }
+html body .s21-header .s21-nav--desktop .s21-menu > li:not(.s21-mega) .sub-menu a .arsb-menu-icon.arsb-menu-thumb { padding: 0; }
+html body .s21-header .s21-nav--desktop .s21-menu > li:not(.s21-mega) .sub-menu a .arsb-menu-thumb img { border-radius: 10px; }

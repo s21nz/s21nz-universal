@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'S21NZ_VERSION', '1.5.11' );
+define( 'S21NZ_VERSION', '1.6.0' );
 define( 'S21NZ_MIN_PHP', '7.4' );
 define( 'S21NZ_MIN_WP', '6.0' );
 define( 'S21NZ_DIR', get_template_directory() );
@@ -61,4 +61,5 @@ if ( is_admin() ) {
 	require S21NZ_DIR . '/inc/admin/templates.php';
 	require S21NZ_DIR . '/inc/admin/meta-box.php';
 	require S21NZ_DIR . '/inc/admin/admin-page.php';
+	require S21NZ_DIR . '/inc/admin/menu-design.php';
 }

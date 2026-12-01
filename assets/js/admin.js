@@ -151,3 +151,116 @@
 		} );
 	}
 }() );
+
+/* Menu design card (since 1.6.0): ready-made looks, layout picker, mega menu chips. */
+( function () {
+	'use strict';
+	var card = document.querySelector( '.s21md' );
+	if ( ! card ) {
+		return;
+	}
+	var form = card.closest( 'form' );
+	var looks = {};
+	try {
+		looks = JSON.parse( card.getAttribute( 'data-looks' ) || '{}' );
+	} catch ( e ) {}
+
+	function field( key ) {
+		return form.querySelectorAll( '[name="s21nz_universal[' + key + ']"]' );
+	}
+	function setValue( key, value ) {
+		field( key ).forEach( function ( el ) {
+			if ( 'radio' === el.type ) {
+				el.checked = String( el.value ) === String( value );
+			} else if ( 'checkbox' === el.type ) {
+				el.checked = 'brand_style' === key ? 'stack' === value : !! Number( value );
+			} else if ( 'hidden' !== el.type ) {
+				el.value = value;
+			}
+		} );
+	}
+
+	// Mega menu chips write into the text field.
+	var megaText = card.querySelector( '.s21md__megatext' );
+	var chips = card.querySelectorAll( '[data-mega-item]' );
+	function chipsToText() {
+		var names = [];
+		chips.forEach( function ( c ) {
+			if ( c.checked ) {
+				names.push( c.getAttribute( 'data-mega-item' ) );
+			}
+		} );
+		megaText.value = names.join( ', ' );
+	}
+	function textToChips() {
+		var list = megaText.value.toLowerCase().split( ',' ).map( function ( s ) { return s.trim(); } );
+		chips.forEach( function ( c ) {
+			c.checked = list.indexOf( c.getAttribute( 'data-mega-item' ).toLowerCase() ) !== -1;
+		} );
+	}
+	chips.forEach( function ( c ) {
+		c.addEventListener( 'change', chipsToText );
+	} );
+
+	// Show options only when they apply; describe the picked layout.
+	var ldesc = card.querySelector( '.s21md__ldesc' );
+	function rowOf( key ) {
+		var el = form.querySelector( '[name="s21nz_universal[' + key + ']"]' );
+		return el ? el.closest( 'tr' ) : null;
+	}
+	function sync() {
+		var layout = form.querySelector( '[name="s21nz_universal[menu_layout]"]:checked' );
+		var lv = layout ? layout.value : 'clean';
+		if ( ldesc && layout ) {
+			ldesc.textContent = layout.closest( 'label' ).getAttribute( 'title' );
+		}
+		var stack = form.querySelector( 'input[type=checkbox][name="s21nz_universal[brand_style]"]' );
+		var custom = form.querySelector( '[name="s21nz_universal[menu_custom_colors]"]' );
+		var show = {
+			menu_bar_bg: 'bar' === lv,
+			brand_short: !! ( stack && stack.checked ),
+			menu_text: !! ( custom && custom.checked ),
+			menu_accent: !! ( custom && custom.checked )
+		};
+		Object.keys( show ).forEach( function ( k ) {
+			var r = rowOf( k );
+			if ( r ) {
+				r.hidden = ! show[ k ];
+			}
+		} );
+	}
+
+	// Ready-made looks: fill the form; the user still presses Save.
+	var applying = false;
+	card.querySelectorAll( '.s21md__look' ).forEach( function ( btn ) {
+		btn.addEventListener( 'click', function () {
+			var values = looks[ btn.getAttribute( 'data-look' ) ] || {};
+			applying = true;
+			Object.keys( values ).forEach( function ( k ) {
+				setValue( k, values[ k ] );
+			} );
+			textToChips();
+			applying = false;
+			card.querySelectorAll( '.s21md__look' ).forEach( function ( b ) {
+				b.classList.toggle( 'is-picked', b === btn );
+			} );
+			var note = card.querySelector( '.s21md__applied' );
+			if ( note ) {
+				note.hidden = false;
+			}
+			sync();
+			form.dispatchEvent( new Event( 'change', { bubbles: true } ) );
+		} );
+	} );
+
+	// A manual change after picking a look: the look is no longer "picked".
+	form.addEventListener( 'change', function ( e ) {
+		if ( ! applying && e.target !== form && e.target.closest && e.target.closest( '.s21md, .form-table' ) ) {
+			card.querySelectorAll( '.s21md__look.is-picked' ).forEach( function ( b ) {
+				b.classList.remove( 'is-picked' );
+			} );
+		}
+		sync();
+	} );
+	sync();
+}() );

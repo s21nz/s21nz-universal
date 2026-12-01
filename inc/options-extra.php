@@ -173,6 +173,10 @@ function s21nz_extra_tab_fields( $tabs ) {
 		}
 		$tabs[ $s['tab'] ][ 'check' === $s['type'] ? 'checkboxes' : 'fields' ][] = $key;
 	}
+	// Font preset can also be picked in the Header tab's Menu design card.
+	if ( isset( $tabs['header'] ) ) {
+		$tabs['header']['fields'][] = 'font_preset';
+	}
 	return $tabs;
 }
 
